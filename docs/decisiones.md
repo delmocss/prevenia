@@ -37,7 +37,10 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **Chat, `qwen3:8b`:** con 16 GB de VRAM cabe cuantizado con holgura y sigue bien instrucciones en español.
   Un 8B es lo bastante rápido para repetir la evaluación muchas veces.
 - **Alternativa por comparar:** `qwen3:14b`. Se decidirá en la fase 4 con datos, no a priori.
-- **Provisional:** se confirma al verlo responder con fragmentos reales (fase 3).
+- **Prueba real (fase 1, 3 llamadas a `/api/ask`):** las 3 respuestas salieron en español limpio, sin bloque
+  `<think>` en el texto. Latencia: 12 s la primera (carga del modelo en GPU) y ~4,7 s las siguientes.
+  Es una muestra pequeña, pero resuelve el problema de idioma observado con `qwen2.5`.
+- **Provisional:** la elección se confirma con fragmentos reales (fase 3) y con la evaluación (fase 4).
 
 ### Observación (prueba real, fase 1): `qwen2.5:7b-instruct` mezcla idiomas
 
