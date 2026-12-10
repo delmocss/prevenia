@@ -1,0 +1,28 @@
+# Build
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Secretos y entorno local
+.env
+!.env.example
+
+# PDF de las guías del INSST (públicos, pero pesados; se descargan aparte)
+data/guias/*
+!data/guias/.gitkeep
+
+# Frontend (fase 5)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# SO
+.DS_Store
+Thumbs.db
