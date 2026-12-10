@@ -77,14 +77,100 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **Alternativa descartada:** `latest`. Un cambio de imagen podría romper el CI sin que haya cambiado el código.
 - **PostgreSQL 17 y no 18:** el 17 está más asentado; el 18 existe y se podrá probar después.
 
-## D-009 · Esquema de la tabla de fragmentos: lo gestiona Flyway (a decidir en la fase 2)
+## D-009 · La tabla de fragmentos la crea Flyway, no Spring AI
 
-- **Fase 1:** Flyway solo crea la extensión `vector` (`V1__enable_pgvector.sql`).
-- **Pendiente:** si la tabla la crea Flyway o `initialize-schema` de Spring AI. Se prefiere Flyway para controlar
-  metadatos e índice HNSW; se justifica en la fase 2.
+- **Decisión:** `V2__create_vector_store_and_ingested_document.sql` crea `vector_store` con el esquema que espera
+  `PgVectorStore` (`id uuid`, `content`, `metadata jsonb`, `embedding vector(1024)`), y la configuración pone
+  `initialize-schema: false`.
+- **Alternativa descartada:** `initialize-schema: true`. Es más cómodo, pero el esquema quedaría fuera de las
+  migraciones, con tipos por defecto (`metadata json`, no `jsonb`) y sin controlar el índice.
+- **Por qué:** el esquema versionado es reproducible y revisable, y permite el índice HNSW con distancia coseno
+  y un índice sobre `metadata->>'document'` para borrar rápido los fragmentos de un documento.
+- **Dimensiones fijadas a 1024** en la configuración (las de `bge-m3`): así la aplicación no consulta al modelo
+  al arrancar. Si se cambia de modelo de embeddings con otras dimensiones, hay que migrar la tabla.
 
 ## D-010 · Los PDF del INSST no se suben al repositorio
 
 - **Decisión:** `data/guias/*` está en `.gitignore`; solo se versiona `.gitkeep`.
 - **Por qué:** son públicos pero pesados, y el repositorio no debe cargar con ficheros binarios de terceros.
   La ingesta es reproducible: se descargan de la web del INSST y se dejan en esa carpeta.
+
+## D-011 · PDFBox directo en lugar de `PagePdfDocumentReader` de Spring AI
+
+- **Contexto:** la primera versión usaba `PagePdfDocumentReader`. Al ingerir los PDF reales y hacer búsquedas, salió
+  texto roto: en las NTP 852 y nº 79 (dos columnas) las líneas de ambas columnas salían entremezcladas
+  ("de los conduc­ la carga y /o el mástil … sea tores y la disposición"), y se perdían ligaduras (`fgura`,
+  `confguración`, `especifcación`): 16 de 296 fragmentos afectados.
+- **Causa:** ese lector usa un extractor "por posición visual" que reconstruye cada línea a todo el ancho de la página.
+- **Decisión:** extraer con `PDFTextStripper` de PDFBox, que sigue el orden en que el PDF dibuja el texto. Con él, el
+  orden de las columnas es correcto y hay 0 ligaduras rotas (315 fragmentos). Limpieza adicional: se quitan guiones
+  opcionales y se unen las palabras partidas a final de línea (`pasi-\nllos` → `pasillos`).
+- **Alternativa descartada:** quedarse con el lector de Spring AI por ser "lo oficial". La calidad del texto manda: lo que
+  entra roto en la base de datos sale roto en las citas y en las respuestas.
+- **Aprendizaje:** la comprobación con datos reales encontró un problema que los tests con PDF generados no
+  podían encontrar. PDFBox se declara con versión propia (`3.0.8`); ni Boot ni Spring AI la gestionan.
+
+## D-012 · Un fragmento = una sola página; `ChunkSplitter` propio
+
+- **Decisión:** se trocea página a página, así la cita `[documento, p. N]` es exacta. El splitter respeta, por orden,
+  párrafo, frase y palabra, con tamaño máximo y solapamiento configurables
+  (`prevenia.ingestion.chunk-size` y `chunk-overlap`).
+- **Valores iniciales (1000 y 150 caracteres): sin evaluar.** Son un punto de partida razonable (≈ un párrafo largo,
+  muy por debajo de la ventana de 8k tokens de `bge-m3`). La fase 4 los elige con recall@k. Con ellos, en las 4 guías:
+  315 fragmentos, media de 799 caracteres, ninguno de menos de 150.
+- **Alternativa descartada:** `TokenTextSplitter` de Spring AI. Menos código, pero cuenta tokens con un tokenizador
+  distinto al de `bge-m3` y corta menos de forma natural. El propio splitter son unas 120 líneas de código que se pueden explicar enteras y que tienen 11 tests.
+- **Defecto encontrado por un test:** una frase larga sin puntos se partía en piezas de tamaño completo y no quedaba
+  hueco para el solapamiento, que se descartaba en silencio. Ahora esas piezas miden `maxChars - overlap - 1`.
+- **Limitación:** una página es la unidad máxima. Si una idea cruza dos páginas, queda en dos fragmentos distintos.
+
+## D-013 · Idempotencia: hash del PDF + huella de la configuración, en una transacción
+
+- **Decisión:** `ingested_document` guarda `sha256` y `settings` (`extractor=pdfbox-text-1;chunkSize=1000;chunkOverlap=150`).
+  Mismo nombre y misma pareja: no se hace nada. Distinta: se borran los fragmentos viejos y se insertan los nuevos,
+  todo en una transacción. Los ids de fragmento son deterministas (UUID v3 de `hash:página:índice`).
+- **Por qué la huella:** con solo el hash, cambiar el tamaño de fragmento (la fase 4 lo hará muchas veces) o el extractor
+  dejaría los datos viejos como "válidos" sin avisar. Es un fallo silencioso, así que se evita por diseño.
+  `EXTRACTOR_VERSION` se sube a mano al cambiar la lógica de extracción.
+- **Por qué una transacción:** si Ollama cae a mitad de una reingesta, el rollback conserva la versión anterior en lugar
+  de dejar el documento a medias. Lo prueba `aFailedUpdateLeavesThePreviousVersionIntact`.
+- **Coste asumido:** la transacción está abierta mientras se calculan los embeddings (segundos por documento).
+  Para una carga manual de unos pocos PDF es aceptable; con miles de documentos habría que repensarlo.
+- **Alternativa descartada:** comparar solo por nombre de fichero o por fecha de modificación (no detectan un PDF
+  reemplazado con el mismo nombre ni copiado con otra fecha).
+
+## D-014 · La sección es de mejor esfuerzo, desde los marcadores del PDF
+
+- **Decisión:** para cada página se toma el último marcador (índice lateral) que empieza en esa página o antes. Si el PDF
+  no tiene marcadores, el metadato `section` no existe (no se guarda un valor vacío).
+- **Realidad medida:** solo 2 de los 4 PDF traen marcadores (la guía 2024 con 36, la NTP 715 con 2); 192 de 315 fragmentos
+  tienen sección. La interfaz y las citas no deben depender de ella.
+- **Alternativa descartada:** deducir secciones detectando títulos por tamaño de letra. Es frágil y difícil de defender.
+
+## D-015 · La ingesta es un perfil de Spring (`ingest`), no un endpoint
+
+- **Decisión:** `mvn spring-boot:run -Dspring-boot.run.profiles=local,ingest` ingesta `data/guias/` y termina (sin servidor web).
+  Un PDF que falla no impide los demás, pero el proceso acaba con error.
+- **Alternativa descartada:** `POST /api/admin/ingest`. Sin usuarios ni login (fuera de alcance) quedaría un endpoint de
+  administración abierto.
+
+## D-016 · Estrategia de tests de la ingesta
+
+- Los PDF de prueba se generan con PDFBox en cada test: ningún binario (ni de terceros) en el repositorio.
+- Embeddings falsos y deterministas (`FakeEmbeddingModel`): el CI no llama a ningún modelo.
+- Un único contenedor de PostgreSQL y un único contexto de Spring para todos los tests de integración.
+- **Prueba de mutación manual:** se rompió a propósito la comparación del hash y `ingestingTheSamePdfTwiceDoesNotDuplicateAnything`
+  falló; después se restauró. Así se comprueba que el test detecta lo que dice detectar.
+
+## Observación: la similitud separa lo pertinente de lo que no lo es (entrada para la fase 3)
+
+- Con 3 consultas reales a `bge-m3` (similitud coseno = 1 − distancia): las preguntas sobre estanterías y carretillas dieron
+  mejores resultados entre **0,67 y 0,68**; "¿Cuál es la capital de Francia?" dio **0,34**.
+- Hay una separación clara, pero son 3 consultas: es un indicio, no una medición. El umbral definitivo sale de la fase 4.
+
+## Limitaciones conocidas de la ingesta
+
+- **Cabeceras repetidas:** el encabezado de página de la guía 2024 se cuela al principio de unos 15 fragmentos. Añade ruido,
+  no cambia citas ni páginas. Se revisará con la evaluación.
+- **PDF escaneados:** no hay OCR. Un PDF sin texto extraíble se rechaza con un error claro (ninguno de los 4 lo es).
+- **Tablas y figuras:** el texto de tablas puede salir desordenado; las imágenes no se procesan.

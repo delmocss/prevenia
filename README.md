@@ -5,7 +5,7 @@ Cada respuesta cita documento y página. Si la respuesta no está en las guías,
 
 > **Aviso:** las guías del INSST no son vinculantes y PrevenIA no sustituye al servicio de prevención.
 
-**Estado:** fase 1 de 6 (base del proyecto). Esta documentación se irá completando fase a fase.
+**Estado:** fase 2 de 6 (ingesta de las guías). Esta documentación se irá completando fase a fase.
 
 ## Ejecutar en local
 
@@ -18,6 +18,17 @@ ollama pull qwen3:8b              # modelo de chat
 ollama pull bge-m3                # modelo de embeddings
 mvn spring-boot:run               # perfil "local" por defecto
 ```
+
+### Ingesta de las guías
+
+Deja los PDF del INSST en `data/guias/` (ver [docs/fuentes.md](docs/fuentes.md)) y ejecuta:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=local,ingest
+```
+
+Lee cada PDF por páginas, lo trocea y guarda los fragmentos con su documento, título, página y sección en PostgreSQL.
+Es idempotente: si el PDF y la configuración no han cambiado, no hace nada; si cambian, reemplaza sus fragmentos.
 
 ```bash
 curl -X POST localhost:8080/api/ask \
