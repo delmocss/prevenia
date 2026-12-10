@@ -27,6 +27,8 @@ final class CitationRewriter {
     /** Un grupo entre corchetes, con el espacio previo opcional que se reconstruye al reescribir. */
     private static final Pattern BRACKET_GROUP = Pattern.compile("\\s?\\[([^\\[\\]]*)]");
     private static final Pattern REFERENCE = Pattern.compile("F(\\d+)", Pattern.CASE_INSENSITIVE);
+    /** La misma cita escrita varias veces seguidas (dos fragmentos de la misma página). */
+    private static final Pattern REPEATED_LABEL = Pattern.compile("(\\[[^\\[\\]]+, p\\. \\d+])(?: \\1)+");
 
     private CitationRewriter() {
     }
@@ -64,7 +66,8 @@ final class CitationRewriter {
         }
         List<Citation> citations = new ArrayList<>();
         cited.values().forEach(fragment -> citations.add(fragment.citation()));
-        return new Result(text.toString().strip(), citations);
+        String finalText = REPEATED_LABEL.matcher(text.toString().strip()).replaceAll("$1");
+        return new Result(finalText, citations);
     }
 
     /** Es un grupo de referencias si, quitando los "F<n>", solo quedan separadores (espacios, comas, "y"). */
