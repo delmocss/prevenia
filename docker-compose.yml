@@ -1,0 +1,35 @@
+# PostgreSQL con la extensión pgvector. Variables desde .env (ver .env.example).
+#
+#   docker compose up -d                      -> solo PostgreSQL
+#   docker compose --profile ollama up -d     -> PostgreSQL + Ollama en contenedor
+#
+# En Windows con GPU AMD, Docker no puede usar la GPU: ejecuta Ollama de forma
+# nativa y no actives el perfil "ollama" (ver docs/decisiones.md, D-003).
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?define POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?define POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama:

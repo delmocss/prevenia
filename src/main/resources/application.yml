@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: prevenia
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:prevenia}
+    username: ${POSTGRES_USER:prevenia}
+    password: ${POSTGRES_PASSWORD:}
+  flyway:
+    enabled: true
+  profiles:
+    # El proveedor de modelos se elige por perfil: "local" (Ollama) o "cloud" (fase 6).
+    default: local
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
