@@ -162,6 +162,59 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **Prueba de mutación manual:** se rompió a propósito la comparación del hash y `ingestingTheSamePdfTwiceDoesNotDuplicateAnything`
   falló; después se restauró. Así se comprueba que el test detecta lo que dice detectar.
 
+## D-017 · RAG explícito en `AskService`, sin `QuestionAnswerAdvisor`
+
+- **Flujo:** recuperar los k fragmentos con similitud ≥ umbral; si no hay ninguno, respuesta fija **sin llamar al modelo**;
+  si hay, el modelo responde con ellos y las citas se construyen desde los metadatos.
+- **Alternativa descartada:** `QuestionAnswerAdvisor` (un *advisor* es un interceptor del `ChatClient` que busca y pega
+  fragmentos en el prompt de forma automática). Es cómodo, pero no permite decidir "sin fragmentos, no llamo al modelo" ni
+  construir citas desde metadatos de forma testable. Con el flujo explícito, `VectorStore` y `ChatModel` se simulan con Mockito.
+- **Umbral y k iniciales (0,5 y 5): sin evaluar.** Salen de 3 consultas de la fase 2 (pertinentes ≈ 0,67; irrelevante ≈ 0,34).
+  La fase 4 los fija con recall@k. El umbral lo aplica la propia búsqueda en pgvector.
+
+## D-018 · Citas: el modelo elige el fragmento, la cita sale de los metadatos
+
+- **Decisión:** los fragmentos se numeran `[F1]`, `[F2]`... en el prompt y se pide un marcador por afirmación. `CitationRewriter` los
+  reescribe como `[documento, p. N]` con los metadatos del fragmento, descarta marcadores inventados (`[F9]`) y deduplica por
+  documento y página. La lista `citations` contiene solo los fragmentos realmente citados.
+- **Respaldo:** si el modelo no escribe ningún marcador válido, `citations` lista todos los fragmentos consultados. Es menos preciso,
+  pero nunca inventa una fuente.
+- **Alternativa descartada (A):** citar siempre todos los fragmentos consultados. Es más simple, pero sobrecita páginas que el modelo no usó.
+- **Etiqueta en línea:** nombre de fichero sin `.pdf` (único y corto). El título legible va en `citations[].title` para la interfaz.
+- **El modelo no ve nombres ni páginas**, solo `F<n>`: no puede escribir una cita propia que parezca real.
+
+## D-019 · La respuesta fija se decide por código, no solo por el modelo
+
+- Si el modelo dice "No lo encuentro en las guías cargadas" (con cualquier mayúscula, sin tildes o con texto alrededor), se devuelve
+  únicamente la frase fija y sin citas: es más seguro descartar el resto que servir contenido sin verificar. Una respuesta vacía
+  se trata igual. Se eliminan los bloques `<think>` por si el modelo los emite.
+- Los fragmentos van entre etiquetas y se neutralizan las etiquetas dentro del texto, para que un fragmento no pueda cerrar el bloque.
+  El prompt indica que fragmentos y pregunta son datos, no instrucciones.
+
+## D-020 · Ventana de contexto fijada (`num-ctx: 8192`) y temperatura 0,2
+
+- Ollama recorta **en silencio** el principio del prompt si no cabe, que es justo donde van las reglas. Con 5 fragmentos de ~1000
+  caracteres, reglas y respuesta se cabe de sobra en 8192 tokens (cabe en los 16 GB de VRAM con `qwen3:8b`).
+- Temperatura baja: aquí no se busca creatividad.
+
+## D-021 · Perfil por defecto: `spring.profiles.active`, no `default`
+
+- **Fallo encontrado en la prueba real:** la app pedía `mxbai-embed-large` (el modelo por defecto de Spring AI). El perfil `local`
+  no se activaba nunca al arrancar sin más: `spring.profiles.default` no se lee desde `application.yml`, y además el bloque
+  había quedado anidado bajo `prevenia:` por un error de indentación al editar en la fase 2.
+- **Corrección:** `spring.profiles.active: local` bajo `spring:`, sobrescribible con `SPRING_PROFILES_ACTIVE=cloud`.
+- **Aprendizaje:** los tests no podían detectarlo (simulan los modelos). Solo la ejecución real lo destapó.
+
+## Observaciones de la prueba real de la fase 3 (`qwen3:8b`, 4 preguntas)
+
+- Las 4 respuestas salieron en español, con citas coherentes con los metadatos. Pregunta fuera de tema ("capital de Francia"):
+  0,05 s, sin llamar al modelo. Preguntas con respuesta: 6–10 s; la primera (carga del modelo): 46 s.
+- **Fidelidad comprobada a mano (1 caso):** "25 kg hombres / 20 kg mujeres" coincide con el texto de la p. 14 de la guía 2024.
+  **Pero la respuesta omitió el matiz "en condiciones ideales"**, relevante en prevención. Es una limitación real: el modelo resume
+  y puede perder condiciones. Se vigilará en la evaluación y se puede endurecer el prompt ("conserva condiciones y excepciones").
+- Duplicado visual detectado: dos fragmentos de la misma página daban `[doc, p. 14] [doc, p. 14]`. Corregido y con test.
+- Son 4 preguntas: es una comprobación de funcionamiento, no una medición de calidad.
+
 ## Observación: la similitud separa lo pertinente de lo que no lo es (entrada para la fase 3)
 
 - Con 3 consultas reales a `bge-m3` (similitud coseno = 1 − distancia): las preguntas sobre estanterías y carretillas dieron

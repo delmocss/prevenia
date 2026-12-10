@@ -5,7 +5,7 @@ Cada respuesta cita documento y página. Si la respuesta no está en las guías,
 
 > **Aviso:** las guías del INSST no son vinculantes y PrevenIA no sustituye al servicio de prevención.
 
-**Estado:** fase 2 de 6 (ingesta de las guías). Esta documentación se irá completando fase a fase.
+**Estado:** fase 3 de 6 (RAG con citas). Esta documentación se irá completando fase a fase.
 
 ## Ejecutar en local
 
@@ -36,7 +36,17 @@ curl -X POST localhost:8080/api/ask \
   -d '{"question":"¿Qué es un equipo de protección individual?"}'
 ```
 
-En la fase 1 la respuesta sale directamente del modelo, **sin RAG** y sin citas. Eso llega en las fases 2 y 3.
+La respuesta usa **solo** fragmentos de las guías y devuelve las citas:
+
+```json
+{
+  "answer": "Circular con la carga a 15 cm del suelo [ntp-715-carretillas-elevadoras-mantenimiento-utilizacion, p. 5].",
+  "citations": [{"document": "ntp-715-...pdf", "title": "NTP 715: ...", "page": 5, "section": "..."}]
+}
+```
+
+Si ningún fragmento supera el umbral de similitud, responde `No lo encuentro en las guías cargadas` con `citations` vacío y
+**sin llamar al modelo**. Las citas salen de los metadatos guardados en la ingesta, no del texto que genera el modelo.
 
 ## Tests
 
