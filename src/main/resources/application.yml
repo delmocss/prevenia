@@ -18,6 +18,10 @@ spring:
         table-name: vector_store
 
 prevenia:
+  rag:
+    # Valores iniciales sin evaluar: la fase 4 los elige con recall@k. Ver docs/decisiones.md.
+    top-k: 5
+    similarity-threshold: 0.5
   ingestion:
     guides-dir: data/guias
     # Valores iniciales sin evaluar: la fase 4 elige el tamaño y el solapamiento con datos.

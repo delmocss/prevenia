@@ -18,6 +18,6 @@ public class AskController {
 
     @PostMapping("/ask")
     public AskResponse ask(@Valid @RequestBody AskRequest request) {
-        return new AskResponse(askService.ask(request.question()));
+        return askService.ask(request.question());
     }
 }
