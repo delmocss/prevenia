@@ -37,6 +37,14 @@ class CitationRewriterTest {
     }
 
     @Test
+    void theSameCitationRepeatedBackToBackIsWrittenOnlyOnce() {
+        // F1 y F3 son la misma página del mismo documento: dos marcadores seguidos darían la cita duplicada.
+        var result = CitationRewriter.rewrite("Dato [F1] [F3].", FRAGMENTS);
+
+        assertThat(result.text()).isEqualTo("Dato [ntp-715-carretillas, p. 5].");
+    }
+
+    @Test
     void acceptsSeveralMarkersInTheSameBracketGroup() {
         assertThat(CitationRewriter.rewrite("Dato [F1, F2].", FRAGMENTS).text())
                 .isEqualTo("Dato [ntp-715-carretillas, p. 5] [ntp-852-estanterias, p. 3].");
