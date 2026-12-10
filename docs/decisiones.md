@@ -39,6 +39,15 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **Alternativa por comparar:** `qwen3:14b`. Se decidirá en la fase 4 con datos, no a priori.
 - **Provisional:** se confirma al verlo responder con fragmentos reales (fase 3).
 
+### Observación (prueba real, fase 1): `qwen2.5:7b-instruct` mezcla idiomas
+
+- Con `qwen2.5:7b-instruct` (el que había instalado), 3 llamadas a `/api/ask` con la misma pregunta dieron 2 respuestas
+  limpias y 1 que derivó a chino y se inventó un turno `user`. Un prompt de sistema que exige "solo español" lo
+  redujo pero no lo eliminó.
+- **Conclusión:** para una demo en español, `qwen2.5` no es fiable. Es un motivo para comparar `qwen3:8b` en la fase 3/4
+  con las 30 preguntas de evaluación, y para añadir en la fase 3 una comprobación del idioma de la respuesta.
+- Los números son una muestra de 3 llamadas, no una medición: solo indican el riesgo.
+
 ## D-005 · El proveedor de modelos se elige por configuración
 
 - **Decisión:** perfiles de Spring (`local` con Ollama, `cloud` en la fase 6). El código depende solo de

@@ -13,6 +13,7 @@ public class AskService {
 
     private static final String SYSTEM_PROMPT = """
             Eres un asistente que responde en español, de forma breve y clara.
+            Responde siempre y únicamente en español: no uses ningún otro idioma ni alfabeto.
             """;
 
     private final ChatClient chatClient;
