@@ -7,6 +7,22 @@ spring:
     password: ${POSTGRES_PASSWORD:}
   flyway:
     enabled: true
+  ai:
+    vectorstore:
+      pgvector:
+        # El esquema lo crea Flyway (V2). Las dimensiones se fijan para no preguntar al modelo al arrancar.
+        initialize-schema: false
+        dimensions: 1024
+        distance-type: cosine-distance
+        index-type: hnsw
+        table-name: vector_store
+
+prevenia:
+  ingestion:
+    guides-dir: data/guias
+    # Valores iniciales sin evaluar: la fase 4 elige el tamaño y el solapamiento con datos.
+    chunk-size: 1000
+    chunk-overlap: 150
   profiles:
     # El proveedor de modelos se elige por perfil: "local" (Ollama) o "cloud" (fase 6).
     default: local

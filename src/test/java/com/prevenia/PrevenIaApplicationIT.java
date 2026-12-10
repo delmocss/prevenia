@@ -5,38 +5,15 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.prevenia.support.AbstractPostgresIT;
 import com.prevenia.support.ChatModelStubs;
 import org.junit.jupiter.api.Test;
-import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
-import org.testcontainers.utility.DockerImageName;
 
-/**
- * Arranca la aplicación completa contra un PostgreSQL real con pgvector.
- * El modelo de chat va simulado: el CI nunca llama a un modelo real.
- */
-@SpringBootTest
-@AutoConfigureMockMvc
-@Testcontainers
-class PrevenIaApplicationIT {
-
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer postgres = new PostgreSQLContainer(
-            DockerImageName.parse("pgvector/pgvector:0.8.7-pg17").asCompatibleSubstituteFor("postgres"));
-
-    @MockitoBean
-    private ChatModel chatModel;
+class PrevenIaApplicationIT extends AbstractPostgresIT {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -50,6 +27,14 @@ class PrevenIaApplicationIT {
                 "SELECT count(*) FROM pg_extension WHERE extname = 'vector'", Integer.class);
 
         assertThat(count).isEqualTo(1);
+    }
+
+    @Test
+    void flywayCreatesTheVectorStoreWithAnHnswCosineIndex() {
+        String indexDefinition = jdbcTemplate.queryForObject(
+                "SELECT indexdef FROM pg_indexes WHERE indexname = 'vector_store_embedding_hnsw'", String.class);
+
+        assertThat(indexDefinition).contains("hnsw").contains("vector_cosine_ops");
     }
 
     @Test
