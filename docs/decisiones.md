@@ -227,3 +227,19 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
   no cambia citas ni páginas. Se revisará con la evaluación.
 - **PDF escaneados:** no hay OCR. Un PDF sin texto extraíble se rechaza con un error claro (ninguno de los 4 lo es).
 - **Tablas y figuras:** el texto de tablas puede salir desordenado; las imágenes no se procesan.
+
+## D-022 — Las 30 preguntas de evaluación las redacta Claude, no el autor
+
+- **Contexto:** el enunciado pedía que Sergio escribiera las 30 preguntas de `data/eval/preguntas.json`. Sergio delegó la tarea.
+- **Decisión:** las preguntas las escribió Claude leyendo cada página de los 4 PDF (26 con respuesta, 4 sin respuesta). Las páginas
+  se verificaron contra el texto extraído con `pypdf`, no con el sistema que se evalúa. Se redactaron con lenguaje de operario de
+  almacén, sin copiar las frases de las guías.
+- **Alternativa descartada:** que las escribiera Sergio. Es más independiente, pero él prefirió delegar.
+- **Limitación honesta:** el mismo asistente que diseñó el sistema escribe el examen, y las preguntas salen de lo que dice cada
+  página, no de dudas reales de un trabajador. Eso tiende a dar un recall optimista. Mitigación: Sergio puede añadir o cambiar
+  preguntas antes de dar por buena la evaluación; el formato lo permite.
+- **Formato:** cada pregunta con respuesta lleva una lista `expected` (documento + página) porque a veces hay varias páginas
+  válidas. Las preguntas `unanswerable` no tienen `expected` y miden que el umbral rechaza lo que debe.
+- **Caso deliberado:** la pregunta 20 (¿atornillar estanterías a la pared?) tiene dos respuestas opuestas en las guías: la NTP 852
+  (p. 4) dice que nunca, y "Riesgos en el almacenamiento" (p. 9) aconseja sujetarlas a paredes de carga. Se aceptan ambas páginas
+  como correctas; la contradicción es un límite de las fuentes, no del sistema.
