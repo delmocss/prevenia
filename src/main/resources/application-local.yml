@@ -8,5 +8,10 @@ spring:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
         model: ${OLLAMA_CHAT_MODEL:qwen3:8b}
+        # Respuestas factuales: poca creatividad.
+        temperature: 0.2
+        # Ventana de contexto. Ollama recorta en silencio el principio del prompt (donde van las reglas)
+        # si no cabe; 5 fragmentos de ~1000 caracteres + reglas + respuesta caben de sobra en 8192.
+        num-ctx: 8192
       embedding:
         model: ${OLLAMA_EMBEDDING_MODEL:bge-m3}

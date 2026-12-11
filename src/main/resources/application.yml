@@ -7,6 +7,11 @@ spring:
     password: ${POSTGRES_PASSWORD:}
   flyway:
     enabled: true
+  profiles:
+    # El proveedor de modelos se elige por perfil: "local" (Ollama) o "cloud" (fase 6).
+    # Se usa "active" y no "default": spring.profiles.default no se lee desde application.yml.
+    # Para cambiar de perfil: SPRING_PROFILES_ACTIVE=cloud.
+    active: local
   ai:
     vectorstore:
       pgvector:
@@ -18,14 +23,15 @@ spring:
         table-name: vector_store
 
 prevenia:
+  rag:
+    # Valores iniciales sin evaluar: la fase 4 los elige con recall@k. Ver docs/decisiones.md.
+    top-k: 5
+    similarity-threshold: 0.5
   ingestion:
     guides-dir: data/guias
     # Valores iniciales sin evaluar: la fase 4 elige el tamaño y el solapamiento con datos.
     chunk-size: 1000
     chunk-overlap: 150
-  profiles:
-    # El proveedor de modelos se elige por perfil: "local" (Ollama) o "cloud" (fase 6).
-    default: local
 
 management:
   endpoints:

@@ -6,7 +6,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.prevenia.support.AbstractPostgresIT;
-import com.prevenia.support.ChatModelStubs;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -38,13 +37,13 @@ class PrevenIaApplicationIT extends AbstractPostgresIT {
     }
 
     @Test
-    void askEndpointWorksEndToEndWithAMockedModel() throws Exception {
-        ChatModelStubs.answering(chatModel, "Respuesta simulada");
+    void withNothingIngestedTheEndpointAnswersWithTheFixedMessage() throws Exception {
+        jdbcTemplate.execute("TRUNCATE vector_store, ingested_document");
 
         mockMvc.perform(post("/api/ask")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"¿Hola?\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.answer").value("Respuesta simulada"));
+                .andExpect(jsonPath("$.answer").value("No lo encuentro en las guías cargadas"));
     }
 }
