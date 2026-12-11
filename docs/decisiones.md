@@ -268,3 +268,64 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
   la recuperación, no que el texto generado sea fiel (p. ej. el matiz perdido de "condiciones ideales", D-018).
 - **Efecto en la base de datos:** cambiar el tamaño cambia la huella `settings`, así que la siguiente ingesta reemplaza
   los fragmentos de cada guía (D-013).
+
+## D-024 — Streaming por SSE con POST y `fetch`; la respuesta definitiva sustituye al texto en vivo
+
+- **Decisión:** `POST /api/ask/stream` emite eventos `token` y termina con `done`, que lleva la misma respuesta (texto y citas)
+  que devolvería `POST /api/ask`. El cliente enseña los `token` según llegan y, al recibir `done`, **sustituye** el texto por
+  el definitivo. Un test comprueba que ambos caminos dan el mismo resultado.
+- **Por qué hace falta el `done`:** las citas se construyen con los metadatos (D-018) y la detección de "no lo encuentro" (D-019)
+  mira la respuesta entera; ninguna de las dos puede decidirse con la mitad del texto. Así el streaming no abre una vía para
+  mostrar algo que el camino normal habría descartado.
+- **Limpieza al vuelo (`StreamingAnswerFilter`):** descarta el bloque `<think>…</think>` y retiene un `[F1]` hasta que se cierra
+  para mostrarlo ya como `[documento, p. N]`. Se probó con un modelo real: nunca se vio un marcador crudo.
+- **Alternativas descartadas:** (1) `GET` + `EventSource`: es lo más sencillo, pero pondría la pregunta en la URL (logs, historial);
+  (2) WebSocket: más piezas para algo que es una sola dirección; (3) enseñar solo el texto final: no hay streaming.
+- **Se admite:** al recibir `done`, el texto puede cambiar un poco respecto al que se iba viendo (citas ya reescritas, o la frase fija
+  si el modelo dijo "no lo encuentro" rodeado de texto).
+- **Error en medio:** se emite un evento `error` con un mensaje genérico; el detalle técnico solo va al log.
+
+## D-025 — Cada cita se muestra una vez por párrafo
+
+- **Hallazgo con el modelo real:** se pide al modelo un marcador por afirmación, y en una lista de 10 elementos de la misma página
+  salía `[ntp-715…, p. 4]` 10 veces: ilegible.
+- **Decisión:** dentro de un párrafo (hasta una línea en blanco) una misma cita aparece solo la primera vez. Las fuentes distintas
+  se muestran todas, y en un párrafo nuevo se vuelve a citar. Lo hace `CitationRewriter` y, en streaming, el filtro con la misma regla.
+- **Coste asumido:** se pierde saber qué elemento de la lista respalda exactamente cada frase si todos son de la misma página;
+  la lista de "Fuentes consultadas" y la primera cita siguen diciendo de dónde sale.
+- **Alternativa descartada:** pedírselo al modelo en el prompt. No es fiable, y la regla en código se prueba con tests.
+
+## D-026 — Límites del producto
+
+- **Longitud máxima de pregunta: 500 caracteres.** Limita el coste de cada petición y sobra para una duda de un operario.
+  La interfaz no corta el texto al escribir: lo marca en rojo y explica el límite al enviar, para no perder una pregunta pegada.
+- **Límite por IP y día: 30**, en memoria, con reinicio a medianoche de `Europe/Madrid`. Responde 429 con `Retry-After` y un mensaje
+  claro. Cuenta también los intentos inválidos, para que no se pueda sondear gratis.
+- **Alternativa descartada: Bucket4j/Redis.** Aporta límites distribuidos que esta demo (una instancia) no necesita; con varias
+  instancias habría que sustituir `DailyRateLimiter`. La clase es pequeña y está probada, incluido el cambio de día y de zona horaria.
+- **Limitación:** la cabecera `X-Forwarded-For` se ignora por defecto (`trust-forwarded-header: false`) porque cualquiera puede falsearla;
+  detrás de un proxy propio hay que activarla. Una IP compartida (oficina, red móvil) comparte cupo.
+- **Hallazgo:** un ciclo de dependencias real (el `Clock` estaba en la misma configuración que el interceptor) solo lo vio el test
+  de integración con el contexto completo, no los tests de la capa web con contexto reducido.
+
+## D-027 — Métricas: lo propio y lo que ya da Spring AI
+
+- Micrometer ya recoge los tokens de entrada y salida con `gen_ai.client.token.usage` (Spring AI), también en streaming: se
+  comprobó con el modelo real y no se duplicó.
+- Se añadieron las que Spring AI no tiene: duración total por modo y resultado, tiempo hasta el primer trozo y similitud del mejor
+  fragmento. La duración total arranca **antes** de la búsqueda, igual que `first_token`, para que sean comparables (un test lo fija).
+- `/actuator/metrics` está expuesto sin autenticación: solo da nombres y contadores, sin datos de preguntas. Si se publicara en
+  internet, convendría protegerlo o moverlo a otro puerto.
+
+## D-028 — Interfaz: Angular 21 con signals, sin librería de componentes
+
+- **Decisión:** una pantalla, Angular 21 (el CLI 22 exige Node ≥ 24.15 y esta máquina tiene 24.12), estado con `signal`/`computed`,
+  cliente SSE propio (`fetch` + parser probado) y CSS propio con variables, modo oscuro y fuente del sistema (sin cargar nada externo).
+- **Revisión con la skill `web-design-guidelines`:** se aplicaron el botón que no se desactiva (el error de validación sale junto al campo
+  y se enfoca), el anuncio único para lectores de pantalla, `translate="no"` en la marca, espacios duros en "p. 9", `touch-action`,
+  `theme-color` según el tema y estados hover. No se aplicó el Title Case en títulos (no es norma en español).
+- **Alternativa descartada: Angular Material.** Pesa más y habría que personalizarlo mucho; con una sola pantalla, CSS propio es más
+  fácil de explicar.
+- **Respuesta parcial:** si el usuario pulsa "Detener", el texto a medias se conserva pero se avisa de que está incompleto y sin fuentes
+  verificadas. Si el servidor falla a mitad, se descarta el texto parcial y se muestra el error.
+- **Pendiente (fase 6):** servir la interfaz desde la imagen Docker (copiar `frontend/dist` a los estáticos de Spring).
