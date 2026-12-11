@@ -116,4 +116,43 @@ class CitationRewriterTest {
 
         assertThat(CitationRewriter.rewrite("Dato [F1].", List.of(f)).text()).isEqualTo("Dato [documento, p. 1].");
     }
+
+    @Test
+    void theSameCitationIsShownOnlyOncePerParagraph() {
+        var result = CitationRewriter.rewrite("Frenos [F1], luces [F1] y bocina [F1].", FRAGMENTS);
+
+        assertThat(result.text()).isEqualTo("Frenos [ntp-715-carretillas, p. 5], luces y bocina.");
+        assertThat(result.citations()).hasSize(1);
+    }
+
+    @Test
+    void aDifferentSourceInTheSameParagraphIsStillShown() {
+        var result = CitationRewriter.rewrite("Uno [F1], dos [F2], otra vez uno [F1].", FRAGMENTS);
+
+        assertThat(result.text())
+                .isEqualTo("Uno [ntp-715-carretillas, p. 5], dos [ntp-852-estanterias, p. 3], otra vez uno.");
+    }
+
+    @Test
+    void aNewParagraphCitesTheSameSourceAgain() {
+        var result = CitationRewriter.rewrite("Uno [F1].\n\nDos [F1].", FRAGMENTS);
+
+        assertThat(result.text())
+                .isEqualTo("Uno [ntp-715-carretillas, p. 5].\n\nDos [ntp-715-carretillas, p. 5].");
+    }
+
+    @Test
+    void twoFragmentsFromTheSamePageCountAsOneCitation() {
+        // F1 y F3 son la misma página: citar las dos en el mismo párrafo no debe repetir la etiqueta.
+        var result = CitationRewriter.rewrite("Uno [F1] y dos [F3].", FRAGMENTS);
+
+        assertThat(result.text()).isEqualTo("Uno [ntp-715-carretillas, p. 5] y dos.");
+    }
+
+    @Test
+    void listItemsOnConsecutiveLinesShareTheParagraphSoTheSourceIsShownOnce() {
+        var result = CitationRewriter.rewrite("- Frenos [F1].\n- Luces [F1].\n- Bocina [F1].", FRAGMENTS);
+
+        assertThat(result.text()).isEqualTo("- Frenos [ntp-715-carretillas, p. 5].\n- Luces.\n- Bocina.");
+    }
 }

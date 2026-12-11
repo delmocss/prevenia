@@ -134,13 +134,23 @@ public class AskService {
      */
     private Flux<StreamEvent> instrument(Flux<StreamEvent> events, Timer.Sample sample) {
         String[] outcome = {OUTCOME_ERROR};
+        AtomicBoolean recorded = new AtomicBoolean(false);
+        // Se registra ANTES de propagar la señal final (y no con doFinally, que va después): así la métrica
+        // ya existe cuando el cliente termina de leer. El AtomicBoolean evita contarla dos veces.
+        Runnable record = () -> {
+            if (recorded.compareAndSet(false, true)) {
+                sample.stop(durationTimer("stream", outcome[0]));
+            }
+        };
         return events
                 .doOnNext(event -> {
                     if (event instanceof StreamEvent.Done done) {
                         outcome[0] = outcomeOf(done.response());
                     }
                 })
-                .doFinally(signal -> sample.stop(durationTimer("stream", outcome[0])));
+                .doOnComplete(record)
+                .doOnError(error -> record.run())
+                .doOnCancel(record);
     }
 
     /** Limpia lo que devolvió el modelo y construye la respuesta con citas desde los metadatos. */

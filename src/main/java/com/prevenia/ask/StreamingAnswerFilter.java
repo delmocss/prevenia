@@ -1,6 +1,8 @@
 package com.prevenia.ask;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Limpia al vuelo el texto que va llegando del modelo, trozo a trozo:
@@ -22,6 +24,12 @@ final class StreamingAnswerFilter {
     private final List<Fragment> fragments;
     private final StringBuilder pending = new StringBuilder();
     private boolean insideThinking;
+    /** Citas ya mostradas en el párrafo actual (se vacía con una línea en blanco). */
+    private final Set<String> seenLabels = new HashSet<>();
+    /** Saltos de línea seguidos en lo ya emitido: dos o más (una línea en blanco) son un párrafo nuevo. */
+    private int consecutiveNewlines;
+    /** Espacios justo antes de un "[": se retienen porque si la cita se descarta por repetida, se van con ella. */
+    private String heldSpace = "";
 
     StreamingAnswerFilter(List<Fragment> fragments) {
         this.fragments = fragments;
@@ -35,7 +43,10 @@ final class StreamingAnswerFilter {
 
     /** Al terminar el stream: lo que quedaba retenido ya no va a completarse, se suelta. */
     String finish() {
-        return drain(true);
+        String rest = drain(true);
+        String space = heldSpace;
+        heldSpace = "";
+        return rest + space;
     }
 
     private String drain(boolean last) {
@@ -55,11 +66,11 @@ final class StreamingAnswerFilter {
             }
             int special = firstSpecial();
             if (special < 0) {
-                out.append(pending);
+                emit(out, pending.toString());
                 pending.setLength(0);
                 break;
             }
-            out.append(pending, 0, special);
+            emit(out, pending.substring(0, special));
             pending.delete(0, special);
 
             if (pending.charAt(0) == '<') {
@@ -69,7 +80,7 @@ final class StreamingAnswerFilter {
                 } else if (!last && THINK_OPEN.startsWith(pending.toString())) {
                     break; // podría ser el principio de "<think>": esperar más texto
                 } else {
-                    out.append(pending.charAt(0));
+                    emit(out, String.valueOf(pending.charAt(0)));
                     pending.deleteCharAt(0);
                 }
             } else if (!releaseBracket(out, last)) {
@@ -86,15 +97,43 @@ final class StreamingAnswerFilter {
         if (closedInTime) {
             String group = pending.substring(0, close + 1);
             pending.delete(0, close + 1);
-            out.append(CitationRewriter.rewrite(group, fragments).text());
+            String piece = heldSpace + CitationRewriter.rewrite(group, fragments).text();
+            heldSpace = "";
+            out.append(CitationRewriter.dropRepeatedLabels(piece, seenLabels));
             return true;
         }
         if (!last && close < 0 && pending.length() < MAX_BRACKET_LENGTH) {
             return false;
         }
-        out.append(pending.charAt(0));
+        emit(out, String.valueOf(pending.charAt(0)));
         pending.deleteCharAt(0);
         return true;
+    }
+
+    /**
+     * Emite texto normal. Los espacios del final se retienen por si lo siguiente es una cita repetida;
+     * y con una línea en blanco (párrafo nuevo) se vuelve a permitir citar las mismas fuentes.
+     */
+    private void emit(StringBuilder out, String text) {
+        if (text.isEmpty()) {
+            return;
+        }
+        int end = text.length();
+        while (end > 0 && text.charAt(end - 1) == ' ') {
+            end--;
+        }
+        out.append(heldSpace).append(text, 0, end);
+        heldSpace = text.substring(end);
+        for (char c : text.toCharArray()) {
+            if (c == '\n') {
+                consecutiveNewlines++;
+                if (consecutiveNewlines >= 2) {
+                    seenLabels.clear(); // línea en blanco: párrafo nuevo, se puede citar otra vez
+                }
+            } else if (c != ' ' && c != '\r') {
+                consecutiveNewlines = 0;
+            }
+        }
     }
 
     private int firstSpecial() {

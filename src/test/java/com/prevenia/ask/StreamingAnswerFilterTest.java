@@ -37,7 +37,7 @@ class StreamingAnswerFilterTest {
 
         String partial = filter.accept("Texto [F");
 
-        assertThat(partial).isEqualTo("Texto ");
+        assertThat(partial).isEqualTo("Texto"); // el espacio se retiene por si la cita resulta repetida
         assertThat(partial).doesNotContain("[");
     }
 
@@ -91,5 +91,40 @@ class StreamingAnswerFilterTest {
     @Test
     void aTagCutAtTheVeryEndIsReleasedAsText() {
         assertThat(run("Texto <thi")).isEqualTo("Texto <thi");
+    }
+
+    @Test
+    void aCitationRepeatedInTheSameParagraphIsShownOnlyOnce() {
+        assertThat(run("Revisa frenos [F1], luces [F1] y bocina [F1].", ""))
+                .isEqualTo("Revisa frenos [ntp-715, p. 5], luces y bocina.");
+    }
+
+    @Test
+    void aRepeatedCitationSplitAcrossChunksIsAlsoDropped() {
+        assertThat(run("Frenos [F", "1], luces [F1", "] fin.")).isEqualTo("Frenos [ntp-715, p. 5], luces fin.");
+    }
+
+    @Test
+    void differentSourcesAreAllKept() {
+        assertThat(run("Uno [F1] y dos [F2] y otra vez uno [F1].", ""))
+                .isEqualTo("Uno [ntp-715, p. 5] y dos [ntp-852, p. 3] y otra vez uno.");
+    }
+
+    @Test
+    void aNewParagraphCitesTheSameSourceAgain() {
+        assertThat(run("Uno [F1].\n\nDos [F1].")).isEqualTo("Uno [ntp-715, p. 5].\n\nDos [ntp-715, p. 5].");
+    }
+
+    @Test
+    void theStreamedTextMatchesWhatTheFinalRewriteProduces() {
+        String raw = "Frenos [F1], luces [F1], placas [F2].\n- Item [F1]\n- Otro [F1]\n\nNuevo párrafo [F1] y [F1].";
+        String streamed = run(raw.split("(?<=\\G.{3})"));
+
+        assertThat(streamed).isEqualTo(CitationRewriter.rewrite(raw, FRAGMENTS).text());
+    }
+
+    @Test
+    void listItemsOnConsecutiveLinesShareTheParagraph() {
+        assertThat(run("- Uno [F1].\n- Dos [F1].\n- Tres [F1].")).isEqualTo("- Uno [ntp-715, p. 5].\n- Dos.\n- Tres.");
     }
 }

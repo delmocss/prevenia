@@ -30,7 +30,39 @@ final class CitationRewriter {
     /** La misma cita escrita varias veces seguidas (dos fragmentos de la misma página). */
     private static final Pattern REPEATED_LABEL = Pattern.compile("(\\[[^\\[\\]]+, p\\. \\d+])(?: \\1)+");
 
+    /** Una cita ya reescrita, con el espacio previo que se quita junto con ella. */
+    private static final Pattern REWRITTEN_LABEL = Pattern.compile("\\s?(\\[[^\\[\\]]+, p\\. \\d+])");
+
     private CitationRewriter() {
+    }
+
+    /**
+     * Quita las citas que ya aparecieron antes en el mismo párrafo ({@code seen} las recuerda y se va rellenando).
+     * El modelo pone un marcador tras cada elemento de una lista, y diez veces seguidas la misma página
+     * hace ilegible la respuesta. Cada fuente distinta sigue apareciendo, y en cada párrafo nuevo se vuelve a citar.
+     */
+    static String dropRepeatedLabels(String text, Set<String> seen) {
+        Matcher matcher = REWRITTEN_LABEL.matcher(text);
+        StringBuilder result = new StringBuilder();
+        while (matcher.find()) {
+            boolean firstTime = seen.add(matcher.group(1));
+            matcher.appendReplacement(result, Matcher.quoteReplacement(firstTime ? matcher.group() : ""));
+        }
+        matcher.appendTail(result);
+        return result.toString();
+    }
+
+    /** Un párrafo termina en una línea en blanco: los elementos de una lista (una línea cada uno) comparten párrafo. */
+    private static String dropRepeatedLabelsPerParagraph(String text) {
+        List<String> lines = new ArrayList<>();
+        Set<String> seen = new LinkedHashSet<>();
+        for (String line : text.split("\n", -1)) {
+            if (line.isBlank()) {
+                seen.clear();
+            }
+            lines.add(dropRepeatedLabels(line, seen));
+        }
+        return String.join("\n", lines);
     }
 
     static Result rewrite(String answer, List<Fragment> fragments) {
@@ -66,7 +98,8 @@ final class CitationRewriter {
         }
         List<Citation> citations = new ArrayList<>();
         cited.values().forEach(fragment -> citations.add(fragment.citation()));
-        String finalText = REPEATED_LABEL.matcher(text.toString().strip()).replaceAll("$1");
+        String collapsed = REPEATED_LABEL.matcher(text.toString().strip()).replaceAll("$1");
+        String finalText = dropRepeatedLabelsPerParagraph(collapsed);
         return new Result(finalText, citations);
     }
 
