@@ -115,9 +115,9 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **Decisión:** se trocea página a página, así la cita `[documento, p. N]` es exacta. El splitter respeta, por orden,
   párrafo, frase y palabra, con tamaño máximo y solapamiento configurables
   (`prevenia.ingestion.chunk-size` y `chunk-overlap`).
-- **Valores iniciales (1000 y 150 caracteres): sin evaluar.** Son un punto de partida razonable (≈ un párrafo largo,
-  muy por debajo de la ventana de 8k tokens de `bge-m3`). La fase 4 los elige con recall@k. Con ellos, en las 4 guías:
-  315 fragmentos, media de 799 caracteres, ninguno de menos de 150.
+- **Valores iniciales (1000 y 150 caracteres): sin evaluar.** Eran un punto de partida razonable (≈ un párrafo largo,
+  muy por debajo de la ventana de 8k tokens de `bge-m3`). **La fase 4 los sustituyó por 750/110: ver D-023.** Con los
+  iniciales, en las 4 guías: 315 fragmentos, media de 799 caracteres, ninguno de menos de 150.
 - **Alternativa descartada:** `TokenTextSplitter` de Spring AI. Menos código, pero cuenta tokens con un tokenizador
   distinto al de `bge-m3` y corta menos de forma natural. El propio splitter son unas 120 líneas de código que se pueden explicar enteras y que tienen 11 tests.
 - **Defecto encontrado por un test:** una frase larga sin puntos se partía en piezas de tamaño completo y no quedaba
@@ -243,3 +243,28 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **Caso deliberado:** la pregunta 20 (¿atornillar estanterías a la pared?) tiene dos respuestas opuestas en las guías: la NTP 852
   (p. 4) dice que nunca, y "Riesgos en el almacenamiento" (p. 9) aconseja sujetarlas a paredes de carga. Se aceptan ambas páginas
   como correctas; la contradicción es un límite de las fuentes, no del sistema.
+
+## D-023 — Configuración elegida con datos: fragmentos 750/110, k = 5, umbral 0,50
+
+- **Qué se midió:** recall@k y MRR de la recuperación (sin modelo de chat) sobre las 30 preguntas de D-022, para 6
+  configuraciones de fragmentado (`scripts/evaluar.sh`). Tabla completa y curva del umbral en `docs/evaluacion.md`.
+- **Decisión:** `chunk-size: 750`, `chunk-overlap: 110`, `top-k: 5`, `similarity-threshold: 0.50`.
+  Con esa configuración: recall@5 = 100 %, recall@1 = 81 %, MRR = 0,886 (la mejor de la rejilla en recall@5 y MRR).
+- **Alternativa descartada: 1000/150** (la inicial). recall@3 = 85 % y recall@5 = 96 %: fallaba más veces en dejar la
+  página correcta entre los 5 primeros. **También descartado 1500/225** (recall@5 = 92 %): los fragmentos grandes
+  mezclan temas y diluyen la similitud.
+- **Honestidad sobre la evidencia:** una pregunta son 3,8 puntos de recall. Las diferencias entre configuraciones son
+  de 1 a 3 preguntas, así que **no son concluyentes**. 750/110 gana el desempate por MRR y genera fragmentos más
+  pequeños (menos contexto al modelo). 1000/0 también llega al 100 % en recall@3 y recall@5: el solapamiento no
+  demuestra ayudar en este conjunto. Si las preguntas cambian, esta elección podría cambiar.
+- **Umbral 0,50 y no más alto:** a 0,55 se pierde el 8 % de las preguntas con respuesta (2 de 26) a cambio de rechazar
+  una pregunta más sin respuesta; a 0,60 solo el 69 % conserva su página correcta. Con 0,50 no se pierde ninguna.
+- **Límite del umbral (hallazgo importante):** tres preguntas sin respuesta pero del mismo tema (extintor 0,56,
+  carné de carretillero 0,52, multa 0,60) sacan una similitud igual de alta que los aciertos reales (la más baja es
+  0,52). **Un umbral de similitud no puede separarlas.** Esa defensa la hace la segunda línea (D-019): el prompt exige la
+  frase fija y `AskService` la detecta. Se comprobó con `qwen3:8b` real: las 4 preguntas sin respuesta devolvieron
+  "No lo encuentro en las guías cargadas" con citas vacías (la de Francia, por umbral y sin llamar al modelo).
+- **Qué NO demuestra:** solo hay 4 preguntas sin respuesta; es una comprobación, no una estadística. Y la evaluación mide
+  la recuperación, no que el texto generado sea fiel (p. ej. el matiz perdido de "condiciones ideales", D-018).
+- **Efecto en la base de datos:** cambiar el tamaño cambia la huella `settings`, así que la siguiente ingesta reemplaza
+  los fragmentos de cada guía (D-013).
