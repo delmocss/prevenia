@@ -33,8 +33,14 @@ prevenia:
     chunk-size: 750
     chunk-overlap: 110
 
+  # Límites del producto (fase 5). El límite es por IP y día.
+  rate-limit:
+    requests-per-day: 30
+    # Solo detrás de un proxy propio que fije X-Forwarded-For; si no, se podría falsear la IP.
+    trust-forwarded-header: false
+
 management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,metrics

@@ -1,9 +1,12 @@
 package com.prevenia.ask;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.List;
@@ -13,8 +16,11 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import reactor.core.publisher.Flux;
 
 @WebMvcTest(AskController.class)
+@org.springframework.context.annotation.Import(com.prevenia.limit.RateLimitTestConfig.class)
 class AskControllerTest {
 
     @Autowired
@@ -81,5 +87,79 @@ class AskControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    // ---- Longitud máxima ----
+
+    @Test
+    void rejectsAQuestionLongerThanTheMaximumWithoutCallingTheService() throws Exception {
+        String tooLong = "a".repeat(AskRequest.MAX_LENGTH + 1);
+
+        mockMvc.perform(post("/api/ask")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"" + tooLong + "\"}"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(askService);
+    }
+
+    @Test
+    void acceptsAQuestionOfExactlyTheMaximumLength() throws Exception {
+        String exact = "a".repeat(AskRequest.MAX_LENGTH);
+        when(askService.ask(exact)).thenReturn(new AskResponse("ok", List.of()));
+
+        mockMvc.perform(post("/api/ask")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"" + exact + "\"}"))
+                .andExpect(status().isOk());
+    }
+
+    // ---- Streaming ----
+
+    private String streamBody(String question) throws Exception {
+        MvcResult started = mockMvc.perform(post("/api/ask/stream")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"" + question + "\"}"))
+                .andExpect(request().asyncStarted())
+                .andReturn();
+        return mockMvc.perform(asyncDispatch(started))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    @Test
+    void streamsTokenEventsAndEndsWithTheDefinitiveAnswer() throws Exception {
+        when(askService.askStream("¿Y esto?")).thenReturn(Flux.just(
+                new StreamEvent.Token("Hola "),
+                new StreamEvent.Token("mundo."),
+                new StreamEvent.Done(new AskResponse("Hola mundo.",
+                        List.of(new Citation("a.pdf", "A", 2, null))))));
+
+        String body = streamBody("¿Y esto?");
+
+        assertThat(body).contains("event:token", "{\"text\":\"Hola \"}", "{\"text\":\"mundo.\"}");
+        assertThat(body).contains("event:done", "\"answer\":\"Hola mundo.\"", "\"page\":2");
+        assertThat(body.indexOf("event:done")).isGreaterThan(body.lastIndexOf("event:token"));
+    }
+
+    @Test
+    void aFailureBecomesAnErrorEventWithAGenericMessage() throws Exception {
+        when(askService.askStream("¿Y esto?"))
+                .thenReturn(Flux.error(new IllegalStateException("Ollama caído en 10.0.0.5")));
+
+        String body = streamBody("¿Y esto?");
+
+        assertThat(body).contains("event:error", AskController.STREAM_ERROR_MESSAGE);
+        assertThat(body).doesNotContain("Ollama").doesNotContain("10.0.0.5");
+    }
+
+    @Test
+    void theStreamEndpointAlsoValidatesTheQuestion() throws Exception {
+        mockMvc.perform(post("/api/ask/stream")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"   \"}"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(askService);
     }
 }
