@@ -1,0 +1,4 @@
+# Perfil "eval": mide la recuperación (recall@k) sobre lo ingerido y termina. No levanta servidor web.
+spring:
+  main:
+    web-application-type: none
