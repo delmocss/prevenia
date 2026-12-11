@@ -1,0 +1,145 @@
+<a class="skip-link" href="#pregunta">Ir a la pregunta</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1 translate="no">PrevenIA</h1>
+    <p class="tagline">
+      Consulta sobre prevención de riesgos en almacenes. Responde solo con las guías oficiales del INSST y te dice de
+      qué documento y página sale cada respuesta.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside class="notice" aria-label="Aviso importante">
+    <strong>Aviso:</strong> las guías del INSST no son vinculantes y <span translate="no">PrevenIA</span> no sustituye al servicio de prevención de
+    tu empresa. Ante cualquier duda sobre una situación real, consúltalo.
+  </aside>
+
+  <form class="ask" (submit)="$event.preventDefault(); submit()">
+    <label for="pregunta" class="label">Tu pregunta</label>
+    <textarea
+      id="pregunta"
+      name="pregunta"
+      rows="3"
+      autocomplete="off"
+      [value]="question()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      #field
+      [attr.aria-invalid]="overLimit() || validationError() !== ''"
+      [attr.aria-describedby]="describedBy()"
+      placeholder="Por ejemplo: ¿Dónde pongo en la estantería lo que más pesa?"
+    ></textarea>
+    @if (validationError()) {
+      <p id="error-pregunta" class="field-error" role="alert">{{ validationError() }}</p>
+    }
+    <div class="ask-footer">
+      <p id="ayuda" class="hint">Intro envía · Mayús+Intro, nueva línea</p>
+      <p id="contador" class="counter" [class.over]="overLimit()">
+        {{ question().length }} / {{ maxLength }}
+      </p>
+    </div>
+
+    <div class="actions">
+      @if (busy()) {
+        <button type="button" class="secondary" (click)="stop()">Detener</button>
+      } @else {
+        <button type="submit" class="primary">Preguntar</button>
+      }
+      @if (remaining() !== null) {
+        <p class="remaining">
+          Te {{ remaining() === 1 ? 'queda' : 'quedan' }} {{ remaining() }}
+          {{ remaining() === 1 ? 'pregunta' : 'preguntas' }} hoy
+        </p>
+      }
+    </div>
+  </form>
+
+  @if (status() === 'idle') {
+    <section class="examples" aria-labelledby="ejemplos">
+      <h2 id="ejemplos">¿No sabes por dónde empezar?</h2>
+      <ul>
+        @for (example of examples; track example) {
+          <li>
+            <button type="button" class="chip" (click)="useExample(example)">{{ example }}</button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <p class="sr-only" role="status" aria-live="polite">{{ announcement() }}</p>
+
+  <section class="result" aria-label="Resultado" [attr.aria-busy]="busy()">
+    @switch (status()) {
+      @case ('searching') {
+        <p class="progress"><span class="dots" aria-hidden="true"></span> Buscando en las guías…</p>
+      }
+      @case ('error') {
+        <div class="card problem" role="alert">
+          <h2>No se pudo responder</h2>
+          <p>{{ message() }}</p>
+        </div>
+      }
+      @case ('limit') {
+        <div class="card problem" role="alert">
+          <h2>Límite diario alcanzado</h2>
+          <p>{{ message() }}</p>
+        </div>
+      }
+    }
+
+    @if (isNotFound()) {
+      <div class="card not-found">
+        <h2>{{ answer() }}</h2>
+        <p>
+          Ninguna de las guías cargadas contesta a esto. Prueba a reformular la pregunta con otras palabras o consúltalo
+          con el servicio de prevención de tu empresa.
+        </p>
+      </div>
+    }
+
+    @if (showAnswer()) {
+      <article class="card answer">
+        <h2>Respuesta</h2>
+        <p class="answer-text">@for (segment of segments(); track $index) {@if (segment.isCitation) {<span class="cite">{{ segment.text }}</span>} @else {<span>{{ segment.text }}</span>}}@if (status() === 'streaming') {<span class="caret" aria-hidden="true"></span>}</p>
+
+        @if (status() === 'stopped') {
+          <p class="warning">
+            Respuesta detenida a medias: puede estar incompleta y no lleva fuentes verificadas. Vuelve a preguntar para
+            obtenerla entera.
+          </p>
+        }
+
+        @if (citations().length > 0) {
+          <h3>Fuentes consultadas</h3>
+          <ul class="sources">
+            @for (source of citations(); track source.document + source.page) {
+              <li>
+                <span class="source-title">{{ source.title }}</span>
+                <span class="source-page">p.&nbsp;{{ source.page }}</span>
+                @if (showSection(source)) {
+                  <span class="source-section">{{ source.section }}</span>
+                }
+                @if (showFile(source)) {
+                  <span class="source-file">{{ source.document }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </article>
+    }
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      Proyecto de portfolio. Las respuestas salen de guías públicas del
+      <abbr title="Instituto Nacional de Seguridad y Salud en el Trabajo">INSST</abbr> y pueden contener errores:
+      comprueba siempre la cita.
+    </p>
+  </div>
+</footer>
