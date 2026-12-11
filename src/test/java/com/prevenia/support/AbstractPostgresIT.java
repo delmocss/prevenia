@@ -16,7 +16,8 @@ import org.testcontainers.utility.DockerImageName;
  * nunca a un modelo real. Un único contenedor y un único contexto de Spring se reutilizan en todas las clases
  * hijas, porque tienen la misma configuración; así los tests de integración no arrancan todo varias veces.
  */
-@SpringBootTest
+// Cupo enorme: los tests comparten IP (127.0.0.1) y no deben toparse con el límite diario sin querer.
+@SpringBootTest(properties = "prevenia.rate-limit.requests-per-day=1000000")
 @AutoConfigureMockMvc
 @Import(FakeEmbeddingConfig.class)
 public abstract class AbstractPostgresIT {
