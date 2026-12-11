@@ -14,8 +14,8 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "prevenia.ingestion")
 public record IngestionProperties(
         @DefaultValue("data/guias") Path guidesDir,
-        @DefaultValue("1000") @Min(100) int chunkSize,
-        @DefaultValue("150") @Min(0) int chunkOverlap) {
+        @DefaultValue("750") @Min(100) int chunkSize,
+        @DefaultValue("110") @Min(0) int chunkOverlap) {
 
     public IngestionProperties {
         if (chunkOverlap >= chunkSize) {

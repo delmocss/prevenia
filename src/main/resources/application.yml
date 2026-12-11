@@ -24,14 +24,14 @@ spring:
 
 prevenia:
   rag:
-    # Valores iniciales sin evaluar: la fase 4 los elige con recall@k. Ver docs/decisiones.md.
+    # Elegidos en la fase 4 con recall@k sobre 30 preguntas. Ver docs/evaluacion.md y D-023.
     top-k: 5
     similarity-threshold: 0.5
   ingestion:
     guides-dir: data/guias
-    # Valores iniciales sin evaluar: la fase 4 elige el tamaño y el solapamiento con datos.
-    chunk-size: 1000
-    chunk-overlap: 150
+    # Elegidos en la fase 4 (mejor recall@5 y MRR de la rejilla probada). Ver docs/evaluacion.md y D-023.
+    chunk-size: 750
+    chunk-overlap: 110
 
 management:
   endpoints:

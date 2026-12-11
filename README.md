@@ -5,7 +5,7 @@ Cada respuesta cita documento y página. Si la respuesta no está en las guías,
 
 > **Aviso:** las guías del INSST no son vinculantes y PrevenIA no sustituye al servicio de prevención.
 
-**Estado:** fase 3 de 6 (RAG con citas). Esta documentación se irá completando fase a fase.
+**Estado:** fase 4 de 6 (evaluación de la recuperación). Esta documentación se irá completando fase a fase.
 
 ## Ejecutar en local
 
@@ -47,6 +47,21 @@ La respuesta usa **solo** fragmentos de las guías y devuelve las citas:
 
 Si ningún fragmento supera el umbral de similitud, responde `No lo encuentro en las guías cargadas` con `citations` vacío y
 **sin llamar al modelo**. Las citas salen de los metadatos guardados en la ingesta, no del texto que genera el modelo.
+
+### Evaluación de la recuperación
+
+Mide si, para cada pregunta de `data/eval/preguntas.json`, la página correcta aparece entre los k fragmentos más
+parecidos (recall@k). No llama a ningún modelo de chat, solo al de embeddings, y **nunca se ejecuta en CI**:
+
+```bash
+scripts/evaluar.sh                # re-ingesta con cada configuración de la rejilla y mide
+scripts/evaluar.sh 750:110        # una sola configuración (tamaño:solape)
+```
+
+Genera [docs/evaluacion.md](docs/evaluacion.md) con la comparativa y la curva del umbral. Resultado actual
+(30 preguntas, 750/110): **recall@5 = 100 %, recall@1 = 81 %**. Ojo con lo que significa: las preguntas las escribió el
+mismo asistente que construyó el sistema, así que es una cifra optimista (ver D-022 y D-023 en
+[docs/decisiones.md](docs/decisiones.md)).
 
 ## Tests
 
