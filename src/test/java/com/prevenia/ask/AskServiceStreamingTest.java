@@ -161,4 +161,20 @@ class AskServiceStreamingTest {
         assertThat(meters.get("prevenia.ask.duration").tag("mode", "sync").tag("outcome", "answered")
                 .timer().count()).isEqualTo(1);
     }
+
+    @Test
+    void totalDurationIncludesRetrievalSoItIsNeverShorterThanTheTimeToFirstToken() {
+        when(vectorStore.similaritySearch(any(SearchRequest.class))).thenAnswer(invocation -> {
+            Thread.sleep(60); // la búsqueda tarda: debe contar en las dos medidas
+            return List.of(fragment("a", "ntp-715.pdf", 5));
+        });
+        ChatModelStubs.streaming(chatModel, "Respuesta [F1].");
+
+        service().askStream(QUESTION).collectList().block();
+
+        double firstToken = meters.get("prevenia.ask.first_token").timer().totalTime(java.util.concurrent.TimeUnit.MILLISECONDS);
+        double total = meters.get("prevenia.ask.duration").timer().totalTime(java.util.concurrent.TimeUnit.MILLISECONDS);
+        assertThat(firstToken).isGreaterThanOrEqualTo(60);
+        assertThat(total).isGreaterThanOrEqualTo(firstToken);
+    }
 }

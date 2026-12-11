@@ -124,10 +124,14 @@ public class AskService {
                         : Flux.just(new StreamEvent.Token(tail), new StreamEvent.Done(response));
             });
             return tokens.concatWith(ending);
-        }).transform(events -> instrument(events, Timer.start(meters)));
+        }).transform(events -> instrument(events, sample));
     }
 
-    /** Mide la duración total del stream y su resultado (respondida, no encontrada o error). */
+    /**
+     * Mide la duración total del stream y su resultado (respondida, no encontrada o error). Usa el mismo
+     * cronómetro que arrancó antes de recuperar, para que incluya la búsqueda y sea siempre mayor que el
+     * tiempo hasta el primer trozo.
+     */
     private Flux<StreamEvent> instrument(Flux<StreamEvent> events, Timer.Sample sample) {
         String[] outcome = {OUTCOME_ERROR};
         return events
