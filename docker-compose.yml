@@ -2,6 +2,8 @@
 #
 #   docker compose up -d                      -> solo PostgreSQL
 #   docker compose --profile ollama up -d     -> PostgreSQL + Ollama en contenedor
+#   docker compose --profile app up -d --build -> PostgreSQL + la aplicación (perfil cloud, necesita MISTRAL_API_KEY)
+#   docker compose --profile ingest run --rm ingest   -> ingesta las guías de data/guias en esa base de datos
 #
 # En Windows con GPU AMD, Docker no puede usar la GPU: ejecuta Ollama de forma
 # nativa y no actives el perfil "ollama" (ver docs/decisiones.md, D-003).
@@ -21,6 +23,34 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  app:
+    build: .
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: &app-env
+      SPRING_PROFILES_ACTIVE: cloud
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:?define MISTRAL_API_KEY en .env}
+    ports:
+      - "8080:8080"
+
+  # Ingesta puntual: lee los PDF montados en /app/data/guias, los guarda en la base de datos y termina.
+  ingest:
+    build: .
+    profiles: ["ingest"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      SPRING_PROFILES_ACTIVE: cloud,ingest
+    volumes:
+      - ./data/guias:/app/data/guias:ro
 
   ollama:
     image: ollama/ollama:latest

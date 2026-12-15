@@ -1,0 +1,10 @@
+.git
+.github
+.env
+target
+frontend/node_modules
+frontend/dist
+frontend/.angular
+.playwright-mcp
+data/guias
+docs
