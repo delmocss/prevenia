@@ -40,8 +40,8 @@ class EvalQuestionTest {
     void theCommittedQuestionFileIsValid() {
         List<EvalQuestion> questions = EvaluationFiles.loadQuestions(Path.of("data/eval/preguntas.json"));
 
-        assertThat(questions).hasSize(30);
-        assertThat(questions).filteredOn(EvalQuestion::answerable).hasSize(26);
+        assertThat(questions).hasSize(46);
+        assertThat(questions).filteredOn(EvalQuestion::answerable).hasSize(39);
         assertThat(questions).extracting(EvalQuestion::question).doesNotHaveDuplicates();
         assertThat(questions).filteredOn(EvalQuestion::answerable)
                 .flatExtracting(EvalQuestion::expected)
