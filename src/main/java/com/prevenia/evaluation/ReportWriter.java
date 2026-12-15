@@ -33,7 +33,8 @@ final class ReportWriter {
         md.append("- **Solo se evalúa la recuperación**, no el texto que genera el modelo. No se llama a ningún modelo ")
                 .append("de chat: solo al de embeddings (`").append(first.embeddingModel()).append("`).\n");
         md.append("- **Limitación:** las preguntas las redactó el mismo asistente que construyó el sistema ")
-                .append("(ver D-022), así que el recall tiende a ser optimista.\n\n");
+                .append("(ver D-022 y D-032), así que el recall tiende a ser optimista. Las preguntas 31 a 46 se escribieron ")
+                .append("después, con la página correcta buscada en el texto de los PDF y no con el propio sistema.\n\n");
 
         md.append("## Comparativa de configuraciones de fragmentado\n\n");
         md.append("| Tamaño | Solape | Fragmentos | recall@1 | recall@3 | recall@5 | recall@10 | MRR |\n");

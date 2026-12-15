@@ -26,11 +26,11 @@ citas desde metadatos. Hacerlo explícito son pocas líneas y se puede probar y 
 **¿Cómo evitas que el modelo se invente una cita?** No le dejo escribirla: el modelo solo pone `[F1]` y la aplicación lo traduce
 con los metadatos guardados. Si pone un marcador que no existe, se descarta; si no pone ninguno, se listan todos los fragmentos consultados.
 
-**¿Cómo elegiste tamaño de trozo, solape y umbral?** Con recall@k y MRR sobre 30 preguntas, probando una rejilla (D-023). Elegí 750/110
-(recall@5 100 %, MRR 0,886). Las diferencias entre configuraciones son de 1 a 3 preguntas, así que lo digo: no son concluyentes.
+**¿Cómo elegiste tamaño de trozo, solape y umbral?** Con recall@k y MRR sobre 46 preguntas, probando una rejilla (D-023). Elegí 750/110
+(recall@5 95 %, MRR 0,844). Las diferencias entre configuraciones son de 1 a 3 preguntas, así que lo digo: no son concluyentes.
 
-**¿Qué debilidad tiene tu evaluación?** Las 30 preguntas las escribió el asistente de IA que me ayudó a construir el sistema, así que el
-recall es optimista (D-022). Solo 4 preguntas no tienen respuesta. Mide la recuperación, no si la respuesta generada es fiel.
+**¿Qué debilidad tiene tu evaluación?** Las 46 preguntas las escribió el asistente de IA que me ayudó a construir el sistema, así que el
+recall es optimista (D-022). Solo 7 preguntas no tienen respuesta. Mide la recuperación, no si la respuesta generada es fiel.
 
 **¿Por qué el umbral no basta para rechazar?** Preguntas del mismo tema que no están en las guías (extintores, carné, multas)
 puntúan 0,52–0,60, igual que aciertos reales (mínimo 0,52). Un umbral no las separa; en la prueba real las rechazó el modelo (D-023).

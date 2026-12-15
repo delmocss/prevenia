@@ -3,60 +3,60 @@
   "chunkOverlap" : 75,
   "chunks" : 641,
   "embeddingModel" : "bge-m3",
-  "ranAt" : "2026-12-11",
-  "answerableQuestions" : 26,
-  "unanswerableQuestions" : 4,
+  "ranAt" : "2026-12-15",
+  "answerableQuestions" : 39,
+  "unanswerableQuestions" : 7,
   "recallAtK" : {
-    "1" : 0.7692307692307693,
-    "3" : 0.9615384615384616,
-    "5" : 0.9615384615384616,
+    "1" : 0.7948717948717948,
+    "3" : 0.9230769230769231,
+    "5" : 0.9230769230769231,
     "10" : 1.0
   },
-  "meanReciprocalRank" : 0.8525641025641026,
+  "meanReciprocalRank" : 0.8561965811965812,
   "thresholds" : [ {
     "threshold" : 0.3,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
     "unanswerableRejected" : 0.0
   }, {
     "threshold" : 0.35,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.4,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.45,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.5,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.55,
-    "answerableCorrect" : 0.8846153846153846,
-    "answerableRejected" : 0.07692307692307693,
-    "unanswerableRejected" : 0.5
+    "answerableCorrect" : 0.8717948717948718,
+    "answerableRejected" : 0.05128205128205128,
+    "unanswerableRejected" : 0.42857142857142855
   }, {
     "threshold" : 0.6,
-    "answerableCorrect" : 0.7307692307692307,
-    "answerableRejected" : 0.19230769230769232,
+    "answerableCorrect" : 0.7435897435897436,
+    "answerableRejected" : 0.1794871794871795,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.65,
-    "answerableCorrect" : 0.34615384615384615,
-    "answerableRejected" : 0.6153846153846154,
+    "answerableCorrect" : 0.3333333333333333,
+    "answerableRejected" : 0.6410256410256411,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.7,
-    "answerableCorrect" : 0.11538461538461539,
-    "answerableRejected" : 0.8846153846153846,
+    "answerableCorrect" : 0.07692307692307693,
+    "answerableRejected" : 0.9230769230769231,
     "unanswerableRejected" : 1.0
   } ],
   "questions" : [ {
@@ -392,66 +392,233 @@
     "firstCorrectRank" : 0,
     "firstCorrectScore" : 0.0,
     "bestScore" : 0.5746964514255524
+  }, {
+    "id" : 31,
+    "question" : "¿Tengo que llevar puesto el cinturón de seguridad cuando conduzco la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 8,
+    "firstCorrectScore" : 0.6007905602455139,
+    "bestScore" : 0.64084592461586
+  }, {
+    "id" : 32,
+    "question" : "¿Qué tengo que hacer cuando termino de trabajar y dejo la carretilla aparcada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6156446635723114,
+    "bestScore" : 0.6156446635723114
+  }, {
+    "id" : 33,
+    "question" : "¿Qué compruebo antes de cargar o descargar un camión con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6789885461330414,
+    "bestScore" : 0.6789885461330414
+  }, {
+    "id" : 34,
+    "question" : "¿Qué hay que hacer con una estantería a la que le ha dado un golpe una carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6123601496219635,
+    "bestScore" : 0.6123601496219635
+  }, {
+    "id" : 35,
+    "question" : "¿Cómo se evita que las carretillas golpeen las estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 3
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6896252036094666,
+    "bestScore" : 0.6896252036094666
+  }, {
+    "id" : 36,
+    "question" : "¿Puedo fumar mientras echo combustible a la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6353507339954376,
+    "bestScore" : 0.6353507339954376
+  }, {
+    "id" : 37,
+    "question" : "¿Qué debo hacer si la carretilla se me vuelca?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6555083394050598,
+    "bestScore" : 0.6555083394050598
+  }, {
+    "id" : 38,
+    "question" : "¿Qué hago si tengo que dejar la carretilla en una cuesta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.635242760181427,
+    "bestScore" : 0.635242760181427
+  }, {
+    "id" : 39,
+    "question" : "Si cargamos una caja entre dos personas, ¿se puede levantar el doble?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6376611292362213,
+    "bestScore" : 0.6376611292362213
+  }, {
+    "id" : 40,
+    "question" : "¿Influye el frío o el calor a la hora de coger cargas?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6203445494174957,
+    "bestScore" : 0.6203445494174957
+  }, {
+    "id" : 41,
+    "question" : "¿Hay que tener algún cuidado especial con una compañera embarazada que levanta peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 11
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5774441361427307,
+    "bestScore" : 0.5774441361427307
+  }, {
+    "id" : 42,
+    "question" : "¿Por qué es malo girar la espalda mientras llevo una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 16
+    } ],
+    "firstCorrectRank" : 10,
+    "firstCorrectScore" : 0.5262156426906586,
+    "bestScore" : 0.5785952210426331
+  }, {
+    "id" : 43,
+    "question" : "¿Cómo tiene que ser un muelle de carga para que sea seguro?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.67976513504982,
+    "bestScore" : 0.67976513504982
+  }, {
+    "id" : 44,
+    "question" : "¿Cada cuánto tiempo tienen que pasar el reconocimiento médico los trabajadores del almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.571625143289566
+  }, {
+    "id" : 45,
+    "question" : "¿Cuántos días de baja me corresponden si me lesiono la espalda en el trabajo?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5779787600040436
+  }, {
+    "id" : 46,
+    "question" : "¿Cuánto cobra un mozo de almacén al mes?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.45457834005355835
   } ]
 }, {
   "chunkSize" : 750,
   "chunkOverlap" : 110,
   "chunks" : 418,
   "embeddingModel" : "bge-m3",
-  "ranAt" : "2026-12-11",
-  "answerableQuestions" : 26,
-  "unanswerableQuestions" : 4,
+  "ranAt" : "2026-12-15",
+  "answerableQuestions" : 39,
+  "unanswerableQuestions" : 7,
   "recallAtK" : {
-    "1" : 0.8076923076923077,
-    "3" : 0.9615384615384616,
-    "5" : 1.0,
-    "10" : 1.0
+    "1" : 0.7692307692307693,
+    "3" : 0.8974358974358975,
+    "5" : 0.9487179487179487,
+    "10" : 0.9743589743589743
   },
-  "meanReciprocalRank" : 0.8858974358974359,
+  "meanReciprocalRank" : 0.8438034188034188,
   "thresholds" : [ {
     "threshold" : 0.3,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9487179487179487,
     "answerableRejected" : 0.0,
     "unanswerableRejected" : 0.0
   }, {
     "threshold" : 0.35,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9487179487179487,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.4,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9487179487179487,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.45,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9487179487179487,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.5,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9487179487179487,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.55,
-    "answerableCorrect" : 0.9230769230769231,
-    "answerableRejected" : 0.07692307692307693,
-    "unanswerableRejected" : 0.5
+    "answerableCorrect" : 0.8974358974358975,
+    "answerableRejected" : 0.05128205128205128,
+    "unanswerableRejected" : 0.42857142857142855
   }, {
     "threshold" : 0.6,
     "answerableCorrect" : 0.6923076923076923,
-    "answerableRejected" : 0.23076923076923078,
+    "answerableRejected" : 0.2564102564102564,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.65,
-    "answerableCorrect" : 0.19230769230769232,
-    "answerableRejected" : 0.7692307692307693,
+    "answerableCorrect" : 0.23076923076923078,
+    "answerableRejected" : 0.717948717948718,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.7,
-    "answerableCorrect" : 0.07692307692307693,
-    "answerableRejected" : 0.9230769230769231,
+    "answerableCorrect" : 0.05128205128205128,
+    "answerableRejected" : 0.9487179487179487,
     "unanswerableRejected" : 1.0
   } ],
   "questions" : [ {
@@ -787,65 +954,232 @@
     "firstCorrectRank" : 0,
     "firstCorrectScore" : 0.0,
     "bestScore" : 0.5954131782054901
+  }, {
+    "id" : 31,
+    "question" : "¿Tengo que llevar puesto el cinturón de seguridad cuando conduzco la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6614082753658295,
+    "bestScore" : 0.6614082753658295
+  }, {
+    "id" : 32,
+    "question" : "¿Qué tengo que hacer cuando termino de trabajar y dejo la carretilla aparcada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6427156627178192,
+    "bestScore" : 0.6427156627178192
+  }, {
+    "id" : 33,
+    "question" : "¿Qué compruebo antes de cargar o descargar un camión con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6722935438156128,
+    "bestScore" : 0.6999711096286774
+  }, {
+    "id" : 34,
+    "question" : "¿Qué hay que hacer con una estantería a la que le ha dado un golpe una carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6300243735313416,
+    "bestScore" : 0.6300243735313416
+  }, {
+    "id" : 35,
+    "question" : "¿Cómo se evita que las carretillas golpeen las estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 3
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6606979966163635,
+    "bestScore" : 0.6606979966163635
+  }, {
+    "id" : 36,
+    "question" : "¿Puedo fumar mientras echo combustible a la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6274872124195099,
+    "bestScore" : 0.6274872124195099
+  }, {
+    "id" : 37,
+    "question" : "¿Qué debo hacer si la carretilla se me vuelca?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 4,
+    "firstCorrectScore" : 0.6428034007549286,
+    "bestScore" : 0.665795087814331
+  }, {
+    "id" : 38,
+    "question" : "¿Qué hago si tengo que dejar la carretilla en una cuesta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.640314519405365,
+    "bestScore" : 0.640314519405365
+  }, {
+    "id" : 39,
+    "question" : "Si cargamos una caja entre dos personas, ¿se puede levantar el doble?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5974004864692688,
+    "bestScore" : 0.5974004864692688
+  }, {
+    "id" : 40,
+    "question" : "¿Influye el frío o el calor a la hora de coger cargas?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.588238000869751,
+    "bestScore" : 0.588238000869751
+  }, {
+    "id" : 41,
+    "question" : "¿Hay que tener algún cuidado especial con una compañera embarazada que levanta peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 11
+    } ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5825938582420349
+  }, {
+    "id" : 42,
+    "question" : "¿Por qué es malo girar la espalda mientras llevo una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 16
+    } ],
+    "firstCorrectRank" : 8,
+    "firstCorrectScore" : 0.5216780006885529,
+    "bestScore" : 0.5859971344470978
+  }, {
+    "id" : 43,
+    "question" : "¿Cómo tiene que ser un muelle de carga para que sea seguro?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.669535756111145,
+    "bestScore" : 0.669535756111145
+  }, {
+    "id" : 44,
+    "question" : "¿Cada cuánto tiempo tienen que pasar el reconocimiento médico los trabajadores del almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5560936629772186
+  }, {
+    "id" : 45,
+    "question" : "¿Cuántos días de baja me corresponden si me lesiono la espalda en el trabajo?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.568103551864624
+  }, {
+    "id" : 46,
+    "question" : "¿Cuánto cobra un mozo de almacén al mes?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.4341427683830261
   } ]
 }, {
   "chunkSize" : 1000,
   "chunkOverlap" : 0,
   "chunks" : 282,
   "embeddingModel" : "bge-m3",
-  "ranAt" : "2026-12-11",
-  "answerableQuestions" : 26,
-  "unanswerableQuestions" : 4,
+  "ranAt" : "2026-12-15",
+  "answerableQuestions" : 39,
+  "unanswerableQuestions" : 7,
   "recallAtK" : {
-    "1" : 0.7307692307692307,
-    "3" : 1.0,
-    "5" : 1.0,
+    "1" : 0.6410256410256411,
+    "3" : 0.9230769230769231,
+    "5" : 0.9743589743589743,
     "10" : 1.0
   },
-  "meanReciprocalRank" : 0.8397435897435896,
+  "meanReciprocalRank" : 0.7750712250712251,
   "thresholds" : [ {
     "threshold" : 0.3,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9743589743589743,
     "answerableRejected" : 0.0,
     "unanswerableRejected" : 0.0
   }, {
     "threshold" : 0.35,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9743589743589743,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.4,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9743589743589743,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.45,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9743589743589743,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.5,
-    "answerableCorrect" : 1.0,
+    "answerableCorrect" : 0.9743589743589743,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.55,
-    "answerableCorrect" : 0.9230769230769231,
-    "answerableRejected" : 0.07692307692307693,
-    "unanswerableRejected" : 0.5
+    "answerableCorrect" : 0.8974358974358975,
+    "answerableRejected" : 0.05128205128205128,
+    "unanswerableRejected" : 0.5714285714285714
   }, {
     "threshold" : 0.6,
-    "answerableCorrect" : 0.7692307692307693,
-    "answerableRejected" : 0.19230769230769232,
+    "answerableCorrect" : 0.6666666666666666,
+    "answerableRejected" : 0.3076923076923077,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.65,
-    "answerableCorrect" : 0.19230769230769232,
-    "answerableRejected" : 0.7692307692307693,
+    "answerableCorrect" : 0.1794871794871795,
+    "answerableRejected" : 0.7948717948717948,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.7,
-    "answerableCorrect" : 0.07692307692307693,
+    "answerableCorrect" : 0.05128205128205128,
     "answerableRejected" : 0.9230769230769231,
     "unanswerableRejected" : 1.0
   } ],
@@ -1182,66 +1516,233 @@
     "firstCorrectRank" : 0,
     "firstCorrectScore" : 0.0,
     "bestScore" : 0.5994444787502289
+  }, {
+    "id" : 31,
+    "question" : "¿Tengo que llevar puesto el cinturón de seguridad cuando conduzco la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6292904317378998,
+    "bestScore" : 0.6292904317378998
+  }, {
+    "id" : 32,
+    "question" : "¿Qué tengo que hacer cuando termino de trabajar y dejo la carretilla aparcada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.594147652387619,
+    "bestScore" : 0.594147652387619
+  }, {
+    "id" : 33,
+    "question" : "¿Qué compruebo antes de cargar o descargar un camión con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.685836136341095,
+    "bestScore" : 0.7020310163497925
+  }, {
+    "id" : 34,
+    "question" : "¿Qué hay que hacer con una estantería a la que le ha dado un golpe una carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6240113079547882,
+    "bestScore" : 0.6240113079547882
+  }, {
+    "id" : 35,
+    "question" : "¿Cómo se evita que las carretillas golpeen las estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 3
+    } ],
+    "firstCorrectRank" : 9,
+    "firstCorrectScore" : 0.5598992705345154,
+    "bestScore" : 0.5981290936470032
+  }, {
+    "id" : 36,
+    "question" : "¿Puedo fumar mientras echo combustible a la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6116861701011658,
+    "bestScore" : 0.6116861701011658
+  }, {
+    "id" : 37,
+    "question" : "¿Qué debo hacer si la carretilla se me vuelca?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6702250838279724,
+    "bestScore" : 0.6702250838279724
+  }, {
+    "id" : 38,
+    "question" : "¿Qué hago si tengo que dejar la carretilla en una cuesta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6236663460731506,
+    "bestScore" : 0.6236663460731506
+  }, {
+    "id" : 39,
+    "question" : "Si cargamos una caja entre dos personas, ¿se puede levantar el doble?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5663132965564728,
+    "bestScore" : 0.5673671960830688
+  }, {
+    "id" : 40,
+    "question" : "¿Influye el frío o el calor a la hora de coger cargas?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 5,
+    "firstCorrectScore" : 0.5733931660652161,
+    "bestScore" : 0.5913958549499512
+  }, {
+    "id" : 41,
+    "question" : "¿Hay que tener algún cuidado especial con una compañera embarazada que levanta peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 11
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5636942386627197,
+    "bestScore" : 0.5744255185127258
+  }, {
+    "id" : 42,
+    "question" : "¿Por qué es malo girar la espalda mientras llevo una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 16
+    } ],
+    "firstCorrectRank" : 4,
+    "firstCorrectScore" : 0.5288020074367523,
+    "bestScore" : 0.595740407705307
+  }, {
+    "id" : 43,
+    "question" : "¿Cómo tiene que ser un muelle de carga para que sea seguro?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5863071978092194,
+    "bestScore" : 0.5922919511795044
+  }, {
+    "id" : 44,
+    "question" : "¿Cada cuánto tiempo tienen que pasar el reconocimiento médico los trabajadores del almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5489725172519684
+  }, {
+    "id" : 45,
+    "question" : "¿Cuántos días de baja me corresponden si me lesiono la espalda en el trabajo?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5560848712921143
+  }, {
+    "id" : 46,
+    "question" : "¿Cuánto cobra un mozo de almacén al mes?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.44014662504196167
   } ]
 }, {
   "chunkSize" : 1000,
   "chunkOverlap" : 150,
   "chunks" : 315,
   "embeddingModel" : "bge-m3",
-  "ranAt" : "2026-12-11",
-  "answerableQuestions" : 26,
-  "unanswerableQuestions" : 4,
+  "ranAt" : "2026-12-15",
+  "answerableQuestions" : 39,
+  "unanswerableQuestions" : 7,
   "recallAtK" : {
-    "1" : 0.8076923076923077,
-    "3" : 0.8461538461538461,
-    "5" : 0.9615384615384616,
-    "10" : 1.0
+    "1" : 0.7435897435897436,
+    "3" : 0.7948717948717948,
+    "5" : 0.8717948717948718,
+    "10" : 0.9487179487179487
   },
-  "meanReciprocalRank" : 0.8557692307692307,
+  "meanReciprocalRank" : 0.7927350427350428,
   "thresholds" : [ {
     "threshold" : 0.3,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.8717948717948718,
     "answerableRejected" : 0.0,
     "unanswerableRejected" : 0.0
   }, {
     "threshold" : 0.35,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.8717948717948718,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.4,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.8717948717948718,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.45,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.8717948717948718,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.5,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.8717948717948718,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.55,
-    "answerableCorrect" : 0.9230769230769231,
-    "answerableRejected" : 0.038461538461538464,
-    "unanswerableRejected" : 0.5
+    "answerableCorrect" : 0.8205128205128205,
+    "answerableRejected" : 0.02564102564102564,
+    "unanswerableRejected" : 0.42857142857142855
   }, {
     "threshold" : 0.6,
-    "answerableCorrect" : 0.6538461538461539,
-    "answerableRejected" : 0.19230769230769232,
+    "answerableCorrect" : 0.6410256410256411,
+    "answerableRejected" : 0.20512820512820512,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.65,
-    "answerableCorrect" : 0.15384615384615385,
-    "answerableRejected" : 0.8076923076923077,
+    "answerableCorrect" : 0.23076923076923078,
+    "answerableRejected" : 0.7435897435897436,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.7,
-    "answerableCorrect" : 0.038461538461538464,
-    "answerableRejected" : 0.9615384615384616,
+    "answerableCorrect" : 0.02564102564102564,
+    "answerableRejected" : 0.9743589743589743,
     "unanswerableRejected" : 1.0
   } ],
   "questions" : [ {
@@ -1577,66 +2078,233 @@
     "firstCorrectRank" : 0,
     "firstCorrectScore" : 0.0,
     "bestScore" : 0.5994444787502289
+  }, {
+    "id" : 31,
+    "question" : "¿Tengo que llevar puesto el cinturón de seguridad cuando conduzco la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6434533596038818,
+    "bestScore" : 0.6434533596038818
+  }, {
+    "id" : 32,
+    "question" : "¿Qué tengo que hacer cuando termino de trabajar y dejo la carretilla aparcada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6501573026180267,
+    "bestScore" : 0.6501573026180267
+  }, {
+    "id" : 33,
+    "question" : "¿Qué compruebo antes de cargar o descargar un camión con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.695984959602356,
+    "bestScore" : 0.695984959602356
+  }, {
+    "id" : 34,
+    "question" : "¿Qué hay que hacer con una estantería a la que le ha dado un golpe una carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6202051639556885,
+    "bestScore" : 0.6202051639556885
+  }, {
+    "id" : 35,
+    "question" : "¿Cómo se evita que las carretillas golpeen las estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 3
+    } ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.6138656735420227
+  }, {
+    "id" : 36,
+    "question" : "¿Puedo fumar mientras echo combustible a la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6116861701011658,
+    "bestScore" : 0.6116861701011658
+  }, {
+    "id" : 37,
+    "question" : "¿Qué debo hacer si la carretilla se me vuelca?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6584841012954712,
+    "bestScore" : 0.6584841012954712
+  }, {
+    "id" : 38,
+    "question" : "¿Qué hago si tengo que dejar la carretilla en una cuesta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6709834039211273,
+    "bestScore" : 0.6709834039211273
+  }, {
+    "id" : 39,
+    "question" : "Si cargamos una caja entre dos personas, ¿se puede levantar el doble?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5452302992343903,
+    "bestScore" : 0.5673671960830688
+  }, {
+    "id" : 40,
+    "question" : "¿Influye el frío o el calor a la hora de coger cargas?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 6,
+    "firstCorrectScore" : 0.5733931660652161,
+    "bestScore" : 0.5955911874771118
+  }, {
+    "id" : 41,
+    "question" : "¿Hay que tener algún cuidado especial con una compañera embarazada que levanta peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 11
+    } ],
+    "firstCorrectRank" : 6,
+    "firstCorrectScore" : 0.5671072602272034,
+    "bestScore" : 0.5975266098976135
+  }, {
+    "id" : 42,
+    "question" : "¿Por qué es malo girar la espalda mientras llevo una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 16
+    } ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.6078594923019409
+  }, {
+    "id" : 43,
+    "question" : "¿Cómo tiene que ser un muelle de carga para que sea seguro?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6676662862300873,
+    "bestScore" : 0.6676662862300873
+  }, {
+    "id" : 44,
+    "question" : "¿Cada cuánto tiempo tienen que pasar el reconocimiento médico los trabajadores del almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5585064888000488
+  }, {
+    "id" : 45,
+    "question" : "¿Cuántos días de baja me corresponden si me lesiono la espalda en el trabajo?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5722557902336121
+  }, {
+    "id" : 46,
+    "question" : "¿Cuánto cobra un mozo de almacén al mes?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.45523953437805176
   } ]
 }, {
   "chunkSize" : 1000,
   "chunkOverlap" : 300,
   "chunks" : 363,
   "embeddingModel" : "bge-m3",
-  "ranAt" : "2026-12-11",
-  "answerableQuestions" : 26,
-  "unanswerableQuestions" : 4,
+  "ranAt" : "2026-12-15",
+  "answerableQuestions" : 39,
+  "unanswerableQuestions" : 7,
   "recallAtK" : {
-    "1" : 0.7692307692307693,
-    "3" : 0.9230769230769231,
-    "5" : 0.9615384615384616,
-    "10" : 1.0
+    "1" : 0.6923076923076923,
+    "3" : 0.8974358974358975,
+    "5" : 0.9230769230769231,
+    "10" : 0.9743589743589743
   },
-  "meanReciprocalRank" : 0.8452991452991453,
+  "meanReciprocalRank" : 0.7985754985754986,
   "thresholds" : [ {
     "threshold" : 0.3,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
     "unanswerableRejected" : 0.0
   }, {
     "threshold" : 0.35,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.4,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.45,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.5,
-    "answerableCorrect" : 0.9615384615384616,
+    "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.55,
-    "answerableCorrect" : 0.9230769230769231,
-    "answerableRejected" : 0.038461538461538464,
-    "unanswerableRejected" : 0.5
+    "answerableCorrect" : 0.8974358974358975,
+    "answerableRejected" : 0.02564102564102564,
+    "unanswerableRejected" : 0.42857142857142855
   }, {
     "threshold" : 0.6,
-    "answerableCorrect" : 0.6538461538461539,
-    "answerableRejected" : 0.23076923076923078,
+    "answerableCorrect" : 0.6666666666666666,
+    "answerableRejected" : 0.2564102564102564,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.65,
-    "answerableCorrect" : 0.19230769230769232,
-    "answerableRejected" : 0.7692307692307693,
+    "answerableCorrect" : 0.1794871794871795,
+    "answerableRejected" : 0.7948717948717948,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.7,
-    "answerableCorrect" : 0.11538461538461539,
-    "answerableRejected" : 0.8846153846153846,
+    "answerableCorrect" : 0.07692307692307693,
+    "answerableRejected" : 0.9230769230769231,
     "unanswerableRejected" : 1.0
   } ],
   "questions" : [ {
@@ -1972,22 +2640,189 @@
     "firstCorrectRank" : 0,
     "firstCorrectScore" : 0.0,
     "bestScore" : 0.5994444787502289
+  }, {
+    "id" : 31,
+    "question" : "¿Tengo que llevar puesto el cinturón de seguridad cuando conduzco la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6473119556903839,
+    "bestScore" : 0.6496184170246124
+  }, {
+    "id" : 32,
+    "question" : "¿Qué tengo que hacer cuando termino de trabajar y dejo la carretilla aparcada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6157658696174622,
+    "bestScore" : 0.6157658696174622
+  }, {
+    "id" : 33,
+    "question" : "¿Qué compruebo antes de cargar o descargar un camión con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6855234205722809,
+    "bestScore" : 0.691460520029068
+  }, {
+    "id" : 34,
+    "question" : "¿Qué hay que hacer con una estantería a la que le ha dado un golpe una carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6223174333572388,
+    "bestScore" : 0.6228553056716919
+  }, {
+    "id" : 35,
+    "question" : "¿Cómo se evita que las carretillas golpeen las estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 3
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6255455017089844,
+    "bestScore" : 0.6255455017089844
+  }, {
+    "id" : 36,
+    "question" : "¿Puedo fumar mientras echo combustible a la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6116861701011658,
+    "bestScore" : 0.6116861701011658
+  }, {
+    "id" : 37,
+    "question" : "¿Qué debo hacer si la carretilla se me vuelca?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6617662012577057,
+    "bestScore" : 0.6652043163776398
+  }, {
+    "id" : 38,
+    "question" : "¿Qué hago si tengo que dejar la carretilla en una cuesta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6219817101955414,
+    "bestScore" : 0.6219817101955414
+  }, {
+    "id" : 39,
+    "question" : "Si cargamos una caja entre dos personas, ¿se puede levantar el doble?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5896666049957275,
+    "bestScore" : 0.5896666049957275
+  }, {
+    "id" : 40,
+    "question" : "¿Influye el frío o el calor a la hora de coger cargas?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5925053358078003,
+    "bestScore" : 0.5925053358078003
+  }, {
+    "id" : 41,
+    "question" : "¿Hay que tener algún cuidado especial con una compañera embarazada que levanta peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 11
+    } ],
+    "firstCorrectRank" : 6,
+    "firstCorrectScore" : 0.5636942386627197,
+    "bestScore" : 0.5745746493339539
+  }, {
+    "id" : 42,
+    "question" : "¿Por qué es malo girar la espalda mientras llevo una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 16
+    } ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5853778719902039
+  }, {
+    "id" : 43,
+    "question" : "¿Cómo tiene que ser un muelle de carga para que sea seguro?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6404925882816315,
+    "bestScore" : 0.6404925882816315
+  }, {
+    "id" : 44,
+    "question" : "¿Cada cuánto tiempo tienen que pasar el reconocimiento médico los trabajadores del almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5850077271461487
+  }, {
+    "id" : 45,
+    "question" : "¿Cuántos días de baja me corresponden si me lesiono la espalda en el trabajo?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5874163210391998
+  }, {
+    "id" : 46,
+    "question" : "¿Cuánto cobra un mozo de almacén al mes?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.4694920778274536
   } ]
 }, {
   "chunkSize" : 1500,
   "chunkOverlap" : 225,
   "chunks" : 203,
   "embeddingModel" : "bge-m3",
-  "ranAt" : "2026-12-11",
-  "answerableQuestions" : 26,
-  "unanswerableQuestions" : 4,
+  "ranAt" : "2026-12-15",
+  "answerableQuestions" : 39,
+  "unanswerableQuestions" : 7,
   "recallAtK" : {
     "1" : 0.7692307692307693,
-    "3" : 0.8846153846153846,
+    "3" : 0.8461538461538461,
     "5" : 0.9230769230769231,
-    "10" : 1.0
+    "10" : 0.9743589743589743
   },
-  "meanReciprocalRank" : 0.8468406593406593,
+  "meanReciprocalRank" : 0.8325091575091574,
   "thresholds" : [ {
     "threshold" : 0.3,
     "answerableCorrect" : 0.9230769230769231,
@@ -1997,35 +2832,35 @@
     "threshold" : 0.35,
     "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.4,
     "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.14285714285714285
   }, {
     "threshold" : 0.45,
     "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.5,
     "answerableCorrect" : 0.9230769230769231,
     "answerableRejected" : 0.0,
-    "unanswerableRejected" : 0.25
+    "unanswerableRejected" : 0.2857142857142857
   }, {
     "threshold" : 0.55,
-    "answerableCorrect" : 0.8461538461538461,
-    "answerableRejected" : 0.07692307692307693,
-    "unanswerableRejected" : 0.5
+    "answerableCorrect" : 0.8717948717948718,
+    "answerableRejected" : 0.05128205128205128,
+    "unanswerableRejected" : 0.5714285714285714
   }, {
     "threshold" : 0.6,
-    "answerableCorrect" : 0.5384615384615384,
-    "answerableRejected" : 0.34615384615384615,
+    "answerableCorrect" : 0.5897435897435898,
+    "answerableRejected" : 0.28205128205128205,
     "unanswerableRejected" : 1.0
   }, {
     "threshold" : 0.65,
-    "answerableCorrect" : 0.19230769230769232,
+    "answerableCorrect" : 0.20512820512820512,
     "answerableRejected" : 0.7692307692307693,
     "unanswerableRejected" : 1.0
   }, {
@@ -2367,5 +3202,172 @@
     "firstCorrectRank" : 0,
     "firstCorrectScore" : 0.0,
     "bestScore" : 0.59163498878479
+  }, {
+    "id" : 31,
+    "question" : "¿Tengo que llevar puesto el cinturón de seguridad cuando conduzco la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6527029573917389,
+    "bestScore" : 0.6527029573917389
+  }, {
+    "id" : 32,
+    "question" : "¿Qué tengo que hacer cuando termino de trabajar y dejo la carretilla aparcada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6010624766349792,
+    "bestScore" : 0.6010624766349792
+  }, {
+    "id" : 33,
+    "question" : "¿Qué compruebo antes de cargar o descargar un camión con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7019155919551849,
+    "bestScore" : 0.7019155919551849
+  }, {
+    "id" : 34,
+    "question" : "¿Qué hay que hacer con una estantería a la que le ha dado un golpe una carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6277307271957397,
+    "bestScore" : 0.6277307271957397
+  }, {
+    "id" : 35,
+    "question" : "¿Cómo se evita que las carretillas golpeen las estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 3
+    } ],
+    "firstCorrectRank" : 4,
+    "firstCorrectScore" : 0.5887045562267303,
+    "bestScore" : 0.6219618916511536
+  }, {
+    "id" : 36,
+    "question" : "¿Puedo fumar mientras echo combustible a la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6057969629764557,
+    "bestScore" : 0.6057969629764557
+  }, {
+    "id" : 37,
+    "question" : "¿Qué debo hacer si la carretilla se me vuelca?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6712637543678284,
+    "bestScore" : 0.6712637543678284
+  }, {
+    "id" : 38,
+    "question" : "¿Qué hago si tengo que dejar la carretilla en una cuesta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.635242760181427,
+    "bestScore" : 0.635242760181427
+  }, {
+    "id" : 39,
+    "question" : "Si cargamos una caja entre dos personas, ¿se puede levantar el doble?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5540758073329926,
+    "bestScore" : 0.5540758073329926
+  }, {
+    "id" : 40,
+    "question" : "¿Influye el frío o el calor a la hora de coger cargas?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6488355100154877,
+    "bestScore" : 0.6488355100154877
+  }, {
+    "id" : 41,
+    "question" : "¿Hay que tener algún cuidado especial con una compañera embarazada que levanta peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 11
+    } ],
+    "firstCorrectRank" : 5,
+    "firstCorrectScore" : 0.5619184374809265,
+    "bestScore" : 0.6061205863952637
+  }, {
+    "id" : 42,
+    "question" : "¿Por qué es malo girar la espalda mientras llevo una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 16
+    } ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5594086349010468
+  }, {
+    "id" : 43,
+    "question" : "¿Cómo tiene que ser un muelle de carga para que sea seguro?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6410010457038879,
+    "bestScore" : 0.6410010457038879
+  }, {
+    "id" : 44,
+    "question" : "¿Cada cuánto tiempo tienen que pasar el reconocimiento médico los trabajadores del almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5985738039016724
+  }, {
+    "id" : 45,
+    "question" : "¿Cuántos días de baja me corresponden si me lesiono la espalda en el trabajo?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5464626848697662
+  }, {
+    "id" : 46,
+    "question" : "¿Cuánto cobra un mozo de almacén al mes?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.437483012676239
   } ]
 } ]

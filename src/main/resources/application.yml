@@ -28,7 +28,7 @@ spring:
 
 prevenia:
   rag:
-    # Elegidos en la fase 4 con recall@k sobre 30 preguntas. Ver docs/evaluacion.md y D-023.
+    # Elegidos en la fase 4 con recall@k sobre 46 preguntas. Ver docs/evaluacion.md y D-023.
     top-k: 5
     similarity-threshold: 0.5
   ingestion:
