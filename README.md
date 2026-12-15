@@ -177,5 +177,5 @@ Las decisiones, con la alternativa descartada, están en [docs/decisiones.md](do
 - Se mide la recuperación, **no la fidelidad de la respuesta** (p. ej. puede omitir un matiz como «en condiciones ideales»).
 - El perfil cloud no está probado con una clave real y el umbral habría que recalibrarlo (D-029).
 - El límite por IP es en memoria (una instancia) y `/actuator/metrics` no tiene autenticación (D-026, D-027).
-- El CI se lanza con `workflow_dispatch`: en este repositorio no se ha conseguido que se dispare solo con cada push.
+- El CI corre con cada push a `main`, `develop` y a las ramas `feature/`, `fix/` y `chore/`. Durante el desarrollo, los pushes no lo disparaban por una causa que no llegué a averiguar, y se lanzaba a mano con `workflow_dispatch`.
 - Sin historial de conversación, usuarios ni datos de empresa: fuera de alcance a propósito.
