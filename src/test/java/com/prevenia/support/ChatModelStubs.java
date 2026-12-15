@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
+import reactor.core.publisher.Flux;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -26,5 +27,20 @@ public final class ChatModelStubs {
         when(chatModel.getOptions()).thenReturn(ChatOptions.builder().build());
         when(chatModel.call(any(Prompt.class)))
                 .thenReturn(new ChatResponse(List.of(new Generation(new AssistantMessage(answer)))));
+    }
+
+    /** El modelo responde en streaming, emitiendo cada texto como un trozo distinto. */
+    public static void streaming(ChatModel chatModel, String... chunks) {
+        when(chatModel.getOptions()).thenReturn(ChatOptions.builder().build());
+        when(chatModel.stream(any(Prompt.class))).thenReturn(Flux.fromArray(chunks)
+                .map(chunk -> new ChatResponse(List.of(new Generation(new AssistantMessage(chunk))))));
+    }
+
+    /** El modelo falla a mitad del stream. */
+    public static void streamingThenFailing(ChatModel chatModel, String firstChunk, RuntimeException error) {
+        when(chatModel.getOptions()).thenReturn(ChatOptions.builder().build());
+        when(chatModel.stream(any(Prompt.class))).thenReturn(Flux
+                .just(new ChatResponse(List.of(new Generation(new AssistantMessage(firstChunk)))))
+                .concatWith(Flux.error(error)));
     }
 }

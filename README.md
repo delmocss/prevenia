@@ -5,7 +5,7 @@ Cada respuesta cita documento y página. Si la respuesta no está en las guías,
 
 > **Aviso:** las guías del INSST no son vinculantes y PrevenIA no sustituye al servicio de prevención.
 
-**Estado:** fase 4 de 6 (evaluación de la recuperación). Esta documentación se irá completando fase a fase.
+**Estado:** fase 5 de 6 (producto: streaming, interfaz, límites y métricas). Esta documentación se irá completando fase a fase.
 
 ## Ejecutar en local
 
@@ -18,6 +18,41 @@ ollama pull qwen3:8b              # modelo de chat
 ollama pull bge-m3                # modelo de embeddings
 mvn spring-boot:run               # perfil "local" por defecto
 ```
+
+### Interfaz web
+
+Una sola pantalla en Angular (`frontend/`): pregunta, respuesta que va apareciendo según se genera, y fuentes con
+documento y página. Muestra siempre el aviso de que las guías no son vinculantes. En desarrollo, con el backend
+arrancado en el puerto 8080:
+
+```bash
+cd frontend
+npm ci
+npm start                         # http://localhost:4200 (el proxy reenvía /api al backend)
+npm test -- --watch=false         # 26 tests (Vitest)
+```
+
+### API
+
+| Endpoint | Qué hace |
+|---|---|
+| `POST /api/ask` | Respuesta completa de golpe: `{"answer": "...", "citations": [...]}` |
+| `POST /api/ask/stream` | Lo mismo en streaming (Server-Sent Events): eventos `token`, y al final `done` con la respuesta definitiva y sus citas (o `error`) |
+
+Límites: la pregunta admite hasta 500 caracteres (400 si se pasa) y cada IP puede hacer 30 preguntas al día
+(`prevenia.rate-limit.requests-per-day`); al pasarse responde 429 con `Retry-After`. Las cabeceras `X-RateLimit-*`
+informan del cupo restante.
+
+### Métricas
+
+Con la aplicación arrancada: `http://localhost:8080/actuator/metrics`.
+
+| Métrica | Qué mide |
+|---|---|
+| `prevenia.ask.duration` | Duración total de una pregunta (etiquetas `mode`: sync/stream y `outcome`: answered/not_found/error) |
+| `prevenia.ask.first_token` | Tiempo hasta el primer trozo de texto, que es lo que el usuario espera mirando la pantalla |
+| `prevenia.retrieval.best_score` | Similitud del mejor fragmento recuperado, para vigilar si el umbral sigue siendo adecuado |
+| `gen_ai.client.token.usage` | Tokens de entrada y salida (lo aporta Spring AI; etiqueta `gen_ai.token.type`) |
 
 ### Ingesta de las guías
 

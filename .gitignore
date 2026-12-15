@@ -26,3 +26,6 @@ frontend/.angular/
 # SO
 .DS_Store
 Thumbs.db
+
+# Capturas y trazas de las pruebas visuales en navegador
+.playwright-mcp/

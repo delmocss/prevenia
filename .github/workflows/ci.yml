@@ -26,3 +26,23 @@ jobs:
       # No hay Ollama ni claves de ningún proveedor: el CI nunca llama a un modelo real.
       - name: Build and test
         run: mvn -B verify
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - name: Test
+        run: npm test -- --watch=false
+      - name: Build
+        run: npm run build

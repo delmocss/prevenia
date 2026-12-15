@@ -32,8 +32,11 @@ class AskServiceTest {
     @Mock
     private ChatModel chatModel;
 
+    private final io.micrometer.core.instrument.simple.SimpleMeterRegistry meters =
+            new io.micrometer.core.instrument.simple.SimpleMeterRegistry();
+
     private AskService service() {
-        return new AskService(vectorStore, chatModel, new RagProperties(5, 0.5));
+        return new AskService(vectorStore, chatModel, new RagProperties(5, 0.5), meters);
     }
 
     private static Document fragmentDocument(String id, String text, String file, int page, String section) {
@@ -60,7 +63,7 @@ class AskServiceTest {
     void theSearchUsesTheConfiguredTopKThresholdAndTheQuestion() {
         when(vectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of());
 
-        new AskService(vectorStore, chatModel, new RagProperties(3, 0.62)).ask(QUESTION);
+        new AskService(vectorStore, chatModel, new RagProperties(3, 0.62), meters).ask(QUESTION);
 
         ArgumentCaptor<SearchRequest> captor = ArgumentCaptor.forClass(SearchRequest.class);
         verify(vectorStore).similaritySearch(captor.capture());
