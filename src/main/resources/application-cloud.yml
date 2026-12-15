@@ -19,3 +19,10 @@ spring:
         options:
           # 1024 dimensiones, igual que bge-m3: el esquema de la base de datos no cambia.
           model: ${MISTRAL_EMBEDDING_MODEL:mistral-embed}
+
+# La imagen publica el puerto 8080: fuera solo la salud. Las métricas se leen con el perfil local o por otro puerto (D-027).
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

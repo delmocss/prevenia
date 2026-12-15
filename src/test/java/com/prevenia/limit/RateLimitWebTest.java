@@ -3,6 +3,7 @@ package com.prevenia.limit;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -11,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.prevenia.ask.AskController;
 import com.prevenia.ask.AskResponse;
 import com.prevenia.ask.AskService;
+import com.prevenia.ask.StreamEvent;
 import java.time.Clock;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -106,5 +108,21 @@ class RateLimitWebTest {
         mockMvc.perform(post("/api/ask").with(from("10.0.0.5")).header("X-Forwarded-For", "8.8.8.99")
                         .contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"¿Y esto?\"}"))
                 .andExpect(status().isTooManyRequests());
+    }
+
+    @Test
+    void aStreamedQuestionConsumesOnlyOneUnitOfTheQuota() throws Exception {
+        // La respuesta en streaming se completa con un segundo despacho (ASYNC): no debe contar otra vez.
+        when(askService.askStream(anyString()))
+                .thenReturn(reactor.core.publisher.Flux.just(new StreamEvent.Done(new AskResponse("ok", List.of()))));
+
+        for (int i = 0; i < 2; i++) {
+            var started = mockMvc.perform(post("/api/ask/stream").with(from("10.0.0.6"))
+                            .contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"¿Y esto?\"}"))
+                    .andReturn();
+            mockMvc.perform(asyncDispatch(started)).andExpect(status().isOk());
+        }
+
+        ask("10.0.0.6").andExpect(status().isTooManyRequests());
     }
 }
