@@ -328,4 +328,31 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
   fácil de explicar.
 - **Respuesta parcial:** si el usuario pulsa "Detener", el texto a medias se conserva pero se avisa de que está incompleto y sin fuentes
   verificadas. Si el servidor falla a mitad, se descarta el texto parcial y se muestra el error.
-- **Pendiente (fase 6):** servir la interfaz desde la imagen Docker (copiar `frontend/dist` a los estáticos de Spring).
+- **Servida desde Spring:** en la imagen Docker la interfaz se copia a los estáticos de Spring (D-030); en desarrollo se usa `ng serve` con proxy.
+
+## D-029 — Perfil cloud: Mistral AI, cambio solo por configuración
+
+- **Decisión:** el perfil `cloud` usa Mistral (`mistral-small-latest` para el chat y `mistral-embed` para los embeddings). El código no
+  cambia: con los dos starters en el classpath, `spring.ai.model.chat` y `spring.ai.model.embedding` eligen cuál se activa. Un test
+  de integración (`CloudProfileIT`) comprueba que con el perfil `cloud` arrancan los modelos de Mistral y no los de Ollama, con una clave falsa y sin llamadas de red.
+- **Por qué Mistral:** `mistral-embed` tiene 1024 dimensiones, las mismas que bge-m3, así que el esquema de la base de datos no cambia.
+  Tiene Spring AI starter oficial y nivel gratuito de pruebas.
+- **Alternativa descartada: OpenAI.** Sus embeddings tienen 1536 o 3072 dimensiones: habría que cambiar el esquema y el índice, y
+  es de pago desde la primera llamada.
+- **Moderación y OCR desactivados** (`spring.ai.model.moderation/ocr: none`): el starter de Mistral los activa y exigen clave aunque no se usen;
+  sin esto, hasta el perfil `local` fallaba al arrancar.
+- **Limitaciones, dichas claras:**
+  - **No he probado el perfil con una clave real** (no tengo ninguna): solo está probado que el cableado es correcto.
+  - Los embeddings de Mistral y bge-m3 son espacios distintos: la base de datos de la nube se ingiere aparte y el umbral 0,5 (calibrado con bge-m3) habría que reevaluarlo con `scripts/evaluar.sh`.
+  - El modelo de la nube puede citar o rechazar de otra forma que qwen3:8b; los prompts y el formato `[F1]` están probados con qwen3.
+
+## D-030 — Docker: una imagen con la interfaz dentro
+
+- **Decisión:** `Dockerfile` en tres etapas (Node compila Angular → Maven empaqueta el jar con la interfaz en `static/` → JRE 21 con usuario sin privilegios).
+  Un solo contenedor sirve interfaz y API en el mismo origen, así que no hace falta CORS ni proxy. El perfil por defecto de la imagen es `cloud`.
+- **Las guías no van en la imagen:** son PDF ajenos y pesados. La ingesta es un servicio aparte de compose (`ingest`) que monta `data/guias`
+  y termina.
+- **Alternativa descartada: dos contenedores (nginx para Angular + backend).** Más piezas, y CORS o un proxy, para una sola pantalla.
+- **Probado:** la imagen se construye, arranca con el perfil `cloud`, sirve la interfaz y `/actuator/health` responde UP.
+  Una pregunta con clave falsa devuelve 500: un fallo del proveedor no está traducido a un error más claro (limitación conocida).
+

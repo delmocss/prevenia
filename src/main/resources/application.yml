@@ -13,6 +13,10 @@ spring:
     # Para cambiar de perfil: SPRING_PROFILES_ACTIVE=cloud.
     active: local
   ai:
+    model:
+      # El starter de Mistral activaría también moderación y OCR, que exigen clave aunque no se use.
+      moderation: none
+      ocr: none
     vectorstore:
       pgvector:
         # El esquema lo crea Flyway (V2). Las dimensiones se fijan para no preguntar al modelo al arrancar.
