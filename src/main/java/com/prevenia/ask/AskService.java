@@ -90,7 +90,15 @@ public class AskService {
      */
     public Flux<StreamEvent> askStream(String question) {
         Timer.Sample sample = Timer.start(meters);
-        List<Fragment> fragments = retrieve(question);
+        List<Fragment> fragments;
+        try {
+            fragments = retrieve(question);
+        } catch (RuntimeException e) {
+            // Si falla la búsqueda (embeddings o base de datos caídos) se avisa por el stream, como cualquier otro
+            // fallo, y la métrica de error se registra; si se lanzara aquí, el cliente recibiría un 500 sin evento.
+            sample.stop(durationTimer("stream", OUTCOME_ERROR));
+            return Flux.error(e);
+        }
         if (fragments.isEmpty()) {
             sample.stop(durationTimer("stream", OUTCOME_NOT_FOUND));
             return Flux.just(new StreamEvent.Done(notFound()));

@@ -356,3 +356,12 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **Probado:** la imagen se construye, arranca con el perfil `cloud`, sirve la interfaz y `/actuator/health` responde UP.
   Una pregunta con clave falsa devuelve 500: un fallo del proveedor no está traducido a un error más claro (limitación conocida).
 
+
+## D-031 — Revisión final del código
+
+- **Corregido:** el límite diario contaba dos veces cada pregunta en streaming (el interceptor se ejecutaba también en el redespacho asíncrono),
+  así que 30 al día eran 15 en la práctica; un fallo de la búsqueda en streaming daba un 500 sin evento `error` ni métrica; la interfaz
+  mantenía el contador «Te quedan N» tras un 429; y el perfil `cloud` solo expone `health` (antes también `metrics`).
+- **No corregido, conocido:** dos PDF con el mismo contenido y distinto nombre comparten identificadores de fragmento y el segundo pisa al primero
+  (cambiar los ids obliga a reingestar). El límite por IP, con `trust-forwarded-header=false`, agrupa a todos los usuarios tras un proxy en una sola IP.
+  `EvaluationRunner` informa «desconocido» como modelo de embeddings con el perfil `cloud`.

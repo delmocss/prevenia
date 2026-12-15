@@ -68,6 +68,17 @@ class AskServiceStreamingTest {
     }
 
     @Test
+    void aFailingSearchBecomesAnErrorSignalInsteadOfBeingThrownAndRecordsTheErrorMetric() {
+        when(vectorStore.similaritySearch(any(SearchRequest.class))).thenThrow(new IllegalStateException("db caída"));
+
+        Flux<StreamEvent> flux = service().askStream(QUESTION);
+
+        assertThatThrownBy(() -> flux.collectList().block()).hasMessageContaining("db caída");
+        assertThat(meters.get("prevenia.ask.duration").tag("mode", "stream").tag("outcome", "error").timer().count())
+                .isEqualTo(1);
+    }
+
+    @Test
     void itStreamsCleanTextAndEndsWithTheDefinitiveAnswerAndCitations() {
         when(vectorStore.similaritySearch(any(SearchRequest.class)))
                 .thenReturn(List.of(fragment("a", "ntp-715.pdf", 5)));

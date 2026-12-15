@@ -1,5 +1,6 @@
 package com.prevenia.limit;
 
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -34,6 +35,11 @@ public class RateLimitInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws IOException {
+        // Una respuesta en streaming termina con un segundo despacho (ASYNC) por el mismo interceptor:
+        // la pregunta ya se contó al llegar, y contarla otra vez gastaría el doble de cupo.
+        if (request.getDispatcherType() == DispatcherType.ASYNC) {
+            return true;
+        }
         String client = clientOf(request);
         DailyRateLimiter.Decision decision = limiter.tryAcquire(client);
         response.setHeader("X-RateLimit-Limit", String.valueOf(decision.limit()));
