@@ -176,6 +176,7 @@ export class App {
       }
     } else if (error instanceof RateLimitError) {
       this.message.set(error.message);
+      this.remaining.set(0); // el contador no puede seguir enseñando preguntas que ya no quedan
       this.status.set('limit');
     } else if (error instanceof AskFailedError) {
       this.fail(error.message);
