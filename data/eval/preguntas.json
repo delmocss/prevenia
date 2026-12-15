@@ -324,5 +324,163 @@
     "id": 30,
     "question": "¿Qué multa le pueden poner a la empresa si no cumple con la prevención?",
     "type": "unanswerable"
+  },
+  {
+    "id": 31,
+    "question": "¿Tengo que llevar puesto el cinturón de seguridad cuando conduzco la carretilla?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "question": "¿Qué tengo que hacer cuando termino de trabajar y dejo la carretilla aparcada?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "question": "¿Qué compruebo antes de cargar o descargar un camión con la carretilla?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "question": "¿Qué hay que hacer con una estantería a la que le ha dado un golpe una carretilla?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "question": "¿Cómo se evita que las carretillas golpeen las estanterías?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "question": "¿Puedo fumar mientras echo combustible a la carretilla?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "question": "¿Qué debo hacer si la carretilla se me vuelca?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "question": "¿Qué hago si tengo que dejar la carretilla en una cuesta?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "question": "Si cargamos una caja entre dos personas, ¿se puede levantar el doble?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "guia-manipulacion-manual-cargas-2024.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "question": "¿Influye el frío o el calor a la hora de coger cargas?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "guia-manipulacion-manual-cargas-2024.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "question": "¿Hay que tener algún cuidado especial con una compañera embarazada que levanta peso?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "guia-manipulacion-manual-cargas-2024.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "question": "¿Por qué es malo girar la espalda mientras llevo una caja?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "guia-manipulacion-manual-cargas-2024.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "question": "¿Cómo tiene que ser un muelle de carga para que sea seguro?",
+    "type": "answerable",
+    "expected": [
+      {
+        "document": "riesgos-almacenamiento-materiales.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "question": "¿Cada cuánto tiempo tienen que pasar el reconocimiento médico los trabajadores del almacén?",
+    "type": "unanswerable"
+  },
+  {
+    "id": 45,
+    "question": "¿Cuántos días de baja me corresponden si me lesiono la espalda en el trabajo?",
+    "type": "unanswerable"
+  },
+  {
+    "id": 46,
+    "question": "¿Cuánto cobra un mozo de almacén al mes?",
+    "type": "unanswerable"
   }
 ]

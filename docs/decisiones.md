@@ -365,3 +365,19 @@ Pensado como guion para explicar el proyecto en una entrevista técnica.
 - **No corregido, conocido:** dos PDF con el mismo contenido y distinto nombre comparten identificadores de fragmento y el segundo pisa al primero
   (cambiar los ids obliga a reingestar). El límite por IP, con `trust-forwarded-header=false`, agrupa a todos los usuarios tras un proxy en una sola IP.
   `EvaluationRunner` informa «desconocido» como modelo de embeddings con el perfil `cloud`.
+
+## D-032 — Más preguntas de evaluación (16 nuevas) y la configuración se mantiene
+
+- **Qué se hizo:** se añadieron las preguntas 31 a 46 (13 con respuesta y 3 sin ella), redactadas como las haría un trabajador y con la página correcta
+  **buscada en el texto de los PDF** (no con el propio sistema de recuperación), para que la verdad de referencia no dependa de lo que se mide.
+  Sigue sin ser independiente: las escribió el mismo asistente de IA (D-022). Lo ideal son preguntas de alguien del sector.
+- **Resultado:** con 46 preguntas la cifra baja, como cabía esperar: 750/110 pasa de recall@5 100 % a **95 %** (37 de 39) y de MRR 0,886 a 0,844.
+  El conjunto anterior era optimista.
+- **Fallos reales de la recuperación (750/110):** «¿Hay que tener algún cuidado especial con una compañera embarazada…?» no recupera su página
+  en el top-10 (el texto habla de «trabajadoras embarazadas», «lactancia» y artículo 26 de la ley), y «¿Por qué es malo girar la espalda…?» sale en la
+  posición 8 (la guía dice «torsión o flexión del tronco»). Es el límite de una búsqueda solo vectorial con vocabulario coloquial; una búsqueda
+  híbrida (vectorial + palabras clave) sería la mejora siguiente.
+- **Configuración:** se mantiene 750/110. La herramienta marca 1000/0 como la mejor por recall@5 (97 % frente a 95 %), pero la diferencia es **una
+  pregunta**, y 1000/0 es claramente peor en recall@1 (64 % frente a 77 %) y MRR (0,775 frente a 0,844). Con estos datos no hay una ganadora
+  clara; se prefiere la que pone el fragmento correcto más arriba. El umbral 0,50 sigue conservando el 97 % de las respuestas correctas.
+

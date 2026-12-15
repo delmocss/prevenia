@@ -27,7 +27,7 @@ contrario: **responder solo con lo que dicen las guías y poder comprobarlo**.
   Las citas salen de los **metadatos guardados en la ingesta**, no de lo que escriba el modelo: el `[F1]` se reescribe a `[documento, p. N]`.
 - **No lo sé, sin gastar modelo:** si ningún fragmento supera el umbral, respuesta fija sin llamar al LLM.
 - **Streaming con las citas ya resueltas:** un filtro con estado reescribe `[F1]` mientras llegan los trozos, quita los bloques `<think>` y no repite la misma cita en un párrafo (D-024, D-025).
-- **Evaluación medida, no supuesta:** 30 preguntas y recall@k / MRR para elegir tamaño de trozo, solape y umbral (D-023). Ver el resultado más abajo y sus límites.
+- **Evaluación medida, no supuesta:** 46 preguntas y recall@k / MRR para elegir tamaño de trozo, solape y umbral (D-023). Ver el resultado más abajo y sus límites.
 - **Cambio de proveedor solo por configuración** (`local` = Ollama, `cloud` = Mistral), comprobado con un test (D-029).
 - **El CI nunca llama a un modelo real:** el chat va simulado y los embeddings son falsos y deterministas.
 
@@ -149,11 +149,11 @@ No llama al modelo de chat y **no se ejecuta en CI**: `scripts/evaluar.sh` (o `s
 
 | Tamaño / solape | recall@1 | recall@3 | recall@5 | MRR |
 |---|---:|---:|---:|---:|
-| 500 / 75 | 77 % | 96 % | 96 % | 0.853 |
-| **750 / 110 (elegida)** | **81 %** | **96 %** | **100 %** | **0.886** |
-| 1000 / 0 | 73 % | 100 % | 100 % | 0.840 |
-| 1000 / 150 | 81 % | 85 % | 96 % | 0.856 |
-| 1500 / 225 | 77 % | 88 % | 92 % | 0.847 |
+| 500 / 75 | 79 % | 92 % | 92 % | 0.856 |
+| **750 / 110 (elegida)** | **77 %** | **90 %** | **95 %** | **0.844** |
+| 1000 / 0 | 64 % | 92 % | 97 % | 0.775 |
+| 1000 / 150 | 74 % | 79 % | 87 % | 0.793 |
+| 1500 / 225 | 77 % | 85 % | 92 % | 0.833 |
 
 Detalle y curva del umbral en [docs/evaluacion.md](docs/evaluacion.md).
 
@@ -171,7 +171,7 @@ cd frontend && npm test -- --watch=false
 
 Las decisiones, con la alternativa descartada, están en [docs/decisiones.md](docs/decisiones.md) (D-001 a D-030). Limitaciones, sin adornos:
 
-- **Las 30 preguntas de evaluación las escribió el asistente de IA que ayudó a construir el sistema**, así que el recall es optimista (D-022). Solo 4 son sin respuesta.
+- **Las 46 preguntas de evaluación las escribió el asistente de IA que ayudó a construir el sistema** (16 de ellas después, buscando la página en el texto de los PDF), así que el recall es optimista (D-022, D-032). Solo 7 son sin respuesta.
 - Las diferencias entre configuraciones son de 1 a 3 preguntas: no son concluyentes.
 - **Un umbral de similitud no separa** las preguntas del mismo tema que no están en las guías (extintores, carné, multas) de las que sí (D-023). Lo que las frena es el propio modelo, que en la prueba real las rechazó todas.
 - Se mide la recuperación, **no la fidelidad de la respuesta** (p. ej. puede omitir un matiz como «en condiciones ideales»).
