@@ -1,0 +1,65 @@
+# PostgreSQL con la extensión pgvector. Variables desde .env (ver .env.example).
+#
+#   docker compose up -d                      -> solo PostgreSQL
+#   docker compose --profile ollama up -d     -> PostgreSQL + Ollama en contenedor
+#   docker compose --profile app up -d --build -> PostgreSQL + la aplicación (perfil cloud, necesita MISTRAL_API_KEY)
+#   docker compose --profile ingest run --rm ingest   -> ingesta las guías de data/guias en esa base de datos
+#
+# En Windows con GPU AMD, Docker no puede usar la GPU: ejecuta Ollama de forma
+# nativa y no actives el perfil "ollama" (ver docs/decisiones.md, D-003).
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?define POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?define POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: &app-env
+      SPRING_PROFILES_ACTIVE: cloud
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:?define MISTRAL_API_KEY en .env}
+    ports:
+      - "8080:8080"
+
+  # Ingesta puntual: lee los PDF montados en /app/data/guias, los guarda en la base de datos y termina.
+  ingest:
+    build: .
+    profiles: ["ingest"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      SPRING_PROFILES_ACTIVE: cloud,ingest
+    volumes:
+      - ./data/guias:/app/data/guias:ro
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama:

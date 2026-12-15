@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: prevenia
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:prevenia}
+    username: ${POSTGRES_USER:prevenia}
+    password: ${POSTGRES_PASSWORD:}
+  flyway:
+    enabled: true
+  profiles:
+    # El proveedor de modelos se elige por perfil: "local" (Ollama) o "cloud" (fase 6).
+    # Se usa "active" y no "default": spring.profiles.default no se lee desde application.yml.
+    # Para cambiar de perfil: SPRING_PROFILES_ACTIVE=cloud.
+    active: local
+  ai:
+    model:
+      # El starter de Mistral activaría también moderación y OCR, que exigen clave aunque no se use.
+      moderation: none
+      ocr: none
+    vectorstore:
+      pgvector:
+        # El esquema lo crea Flyway (V2). Las dimensiones se fijan para no preguntar al modelo al arrancar.
+        initialize-schema: false
+        dimensions: 1024
+        distance-type: cosine-distance
+        index-type: hnsw
+        table-name: vector_store
+
+prevenia:
+  rag:
+    # Elegidos en la fase 4 con recall@k sobre 30 preguntas. Ver docs/evaluacion.md y D-023.
+    top-k: 5
+    similarity-threshold: 0.5
+  ingestion:
+    guides-dir: data/guias
+    # Elegidos en la fase 4 (mejor recall@5 y MRR de la rejilla probada). Ver docs/evaluacion.md y D-023.
+    chunk-size: 750
+    chunk-overlap: 110
+
+  # Límites del producto (fase 5). El límite es por IP y día.
+  rate-limit:
+    requests-per-day: 30
+    # Solo detrás de un proxy propio que fije X-Forwarded-For; si no, se podría falsear la IP.
+    trust-forwarded-header: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

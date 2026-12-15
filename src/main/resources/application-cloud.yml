@@ -1,0 +1,21 @@
+# Perfil cloud: Mistral AI (chat + embeddings). Solo cambia la configuración; el código es el mismo (D-029).
+# Uso: SPRING_PROFILES_ACTIVE=cloud y MISTRAL_API_KEY definida en el entorno (nunca en el repositorio).
+#
+# OJO: los embeddings de Mistral y los de bge-m3 son espacios vectoriales distintos. La base de datos del
+# perfil cloud debe ingerirse de nuevo con este perfil (SPRING_PROFILES_ACTIVE=cloud,ingest), y el umbral
+# de similitud (0,5) se calibró con bge-m3: habría que reevaluarlo (PREVENIA_RAG_SIMILARITY_THRESHOLD).
+spring:
+  ai:
+    model:
+      chat: mistral
+      embedding: mistral
+    mistralai:
+      api-key: ${MISTRAL_API_KEY:}
+      chat:
+        options:
+          model: ${MISTRAL_CHAT_MODEL:mistral-small-latest}
+          temperature: 0.2
+      embedding:
+        options:
+          # 1024 dimensiones, igual que bge-m3: el esquema de la base de datos no cambia.
+          model: ${MISTRAL_EMBEDDING_MODEL:mistral-embed}

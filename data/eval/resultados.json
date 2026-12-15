@@ -1,0 +1,2371 @@
+[ {
+  "chunkSize" : 500,
+  "chunkOverlap" : 75,
+  "chunks" : 641,
+  "embeddingModel" : "bge-m3",
+  "ranAt" : "2026-12-11",
+  "answerableQuestions" : 26,
+  "unanswerableQuestions" : 4,
+  "recallAtK" : {
+    "1" : 0.7692307692307693,
+    "3" : 0.9615384615384616,
+    "5" : 0.9615384615384616,
+    "10" : 1.0
+  },
+  "meanReciprocalRank" : 0.8525641025641026,
+  "thresholds" : [ {
+    "threshold" : 0.3,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.0
+  }, {
+    "threshold" : 0.35,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.4,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.45,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.5,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.55,
+    "answerableCorrect" : 0.8846153846153846,
+    "answerableRejected" : 0.07692307692307693,
+    "unanswerableRejected" : 0.5
+  }, {
+    "threshold" : 0.6,
+    "answerableCorrect" : 0.7307692307692307,
+    "answerableRejected" : 0.19230769230769232,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.65,
+    "answerableCorrect" : 0.34615384615384615,
+    "answerableRejected" : 0.6153846153846154,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.7,
+    "answerableCorrect" : 0.11538461538461539,
+    "answerableRejected" : 0.8846153846153846,
+    "unanswerableRejected" : 1.0
+  } ],
+  "questions" : [ {
+    "id" : 1,
+    "question" : "¿Cuántos kilos puede levantar como máximo un hombre de 30 años?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6040686964988708,
+    "bestScore" : 0.6040686964988708
+  }, {
+    "id" : 2,
+    "question" : "¿Y una mujer de más de 50 años, cuál es el peso máximo que debería levantar?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6244133710861206,
+    "bestScore" : 0.6244133710861206
+  }, {
+    "id" : 3,
+    "question" : "¿Cuánta fuerza se puede hacer como máximo al empujar un carro con carga?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5737730264663696,
+    "bestScore" : 0.5923738777637482
+  }, {
+    "id" : 4,
+    "question" : "¿A partir de cuántos kilos hay que empezar a tener cuidado al coger una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 8
+    }, {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6117922067642212,
+    "bestScore" : 0.6117922067642212
+  }, {
+    "id" : 5,
+    "question" : "Si levanto cajas más de 10 veces por minuto durante más de dos horas, ¿es demasiado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 18
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6033419966697693,
+    "bestScore" : 0.6033419966697693
+  }, {
+    "id" : 6,
+    "question" : "¿A qué altura tengo que poner las manos para empujar un carro sin hacerme daño?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6239590644836426,
+    "bestScore" : 0.6239590644836426
+  }, {
+    "id" : 7,
+    "question" : "¿Me recomiendan usar faja lumbar para cargar peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 19
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5972579419612885,
+    "bestScore" : 0.5972579419612885
+  }, {
+    "id" : 8,
+    "question" : "¿Puedo subir una caja pesada por una escalera de mano?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5932484269142151,
+    "bestScore" : 0.6210722029209137
+  }, {
+    "id" : 9,
+    "question" : "¿Qué tengo que revisar en la carretilla antes de empezar el turno?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7227259874343872,
+    "bestScore" : 0.7227259874343872
+  }, {
+    "id" : 10,
+    "question" : "¿Puedo subir a un compañero en las horquillas para llegar a algo alto?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5520848631858826,
+    "bestScore" : 0.5520848631858826
+  }, {
+    "id" : 11,
+    "question" : "¿Se puede ir con la carga levantada con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 6,
+    "firstCorrectScore" : 0.6432954370975494,
+    "bestScore" : 0.6686952114105225
+  }, {
+    "id" : 12,
+    "question" : "¿Qué hay que hacer con una carretilla que está esperando reparación?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6614652872085571,
+    "bestScore" : 0.6614652872085571
+  }, {
+    "id" : 13,
+    "question" : "¿Puedo conducir la carretilla con pulseras, cadenas o ropa suelta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.657245010137558,
+    "bestScore" : 0.657245010137558
+  }, {
+    "id" : 14,
+    "question" : "¿Se puede usar una carretilla de gasoil dentro de una nave cerrada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5357182919979095,
+    "bestScore" : 0.5357182919979095
+  }, {
+    "id" : 15,
+    "question" : "¿Qué ancho mínimo debe tener un pasillo para que pasen personas entre estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6231272220611572,
+    "bestScore" : 0.6342571675777435
+  }, {
+    "id" : 16,
+    "question" : "¿Cuánto más ancho que la carretilla tiene que ser un pasillo de un solo sentido?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6762416064739227,
+    "bestScore" : 0.6762416064739227
+  }, {
+    "id" : 17,
+    "question" : "¿Qué iluminación mínima tiene que haber en los pasillos del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7684170007705688,
+    "bestScore" : 0.7684170007705688
+  }, {
+    "id" : 18,
+    "question" : "¿Cada cuánto tiempo hay que limpiar el almacén como mínimo?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6474606692790985,
+    "bestScore" : 0.6474606692790985
+  }, {
+    "id" : 19,
+    "question" : "¿Cuándo hay que descargar y cambiar un larguero de la estantería porque está doblado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.704378753900528,
+    "bestScore" : 0.704378753900528
+  }, {
+    "id" : 20,
+    "question" : "¿Se pueden atornillar las estanterías a la pared del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6125632226467133,
+    "bestScore" : 0.6125632226467133
+  }, {
+    "id" : 21,
+    "question" : "¿Dónde pongo en la estantería lo que más pesa?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 8
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.6003846228122711,
+    "bestScore" : 0.6262502670288086
+  }, {
+    "id" : 22,
+    "question" : "¿A qué velocidad máxima pueden circular las carretillas por dentro del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5363667905330658,
+    "bestScore" : 0.5363667905330658
+  }, {
+    "id" : 23,
+    "question" : "¿Cuántos kilos aguanta como máximo una europaleta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6836011111736298,
+    "bestScore" : 0.6836011111736298
+  }, {
+    "id" : 24,
+    "question" : "¿Cada cuántos años hay que cambiar los palés?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6567827761173248,
+    "bestScore" : 0.6567827761173248
+  }, {
+    "id" : 25,
+    "question" : "¿Cómo hay que apilar los sacos para que no se caigan?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6247018873691559,
+    "bestScore" : 0.6450892388820648
+  }, {
+    "id" : 26,
+    "question" : "¿A qué altura deben estar los estantes más bajos para no tener que agacharse?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.660988062620163,
+    "bestScore" : 0.660988062620163
+  }, {
+    "id" : 27,
+    "question" : "¿Cuál es la capital de Francia?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.3310852646827698
+  }, {
+    "id" : 28,
+    "question" : "¿Qué tipo de extintor tengo que tener en el almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5778305530548096
+  }, {
+    "id" : 29,
+    "question" : "¿Cuántas horas de curso necesito para sacarme el carné de carretillero?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5318870842456818
+  }, {
+    "id" : 30,
+    "question" : "¿Qué multa le pueden poner a la empresa si no cumple con la prevención?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5746964514255524
+  } ]
+}, {
+  "chunkSize" : 750,
+  "chunkOverlap" : 110,
+  "chunks" : 418,
+  "embeddingModel" : "bge-m3",
+  "ranAt" : "2026-12-11",
+  "answerableQuestions" : 26,
+  "unanswerableQuestions" : 4,
+  "recallAtK" : {
+    "1" : 0.8076923076923077,
+    "3" : 0.9615384615384616,
+    "5" : 1.0,
+    "10" : 1.0
+  },
+  "meanReciprocalRank" : 0.8858974358974359,
+  "thresholds" : [ {
+    "threshold" : 0.3,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.0
+  }, {
+    "threshold" : 0.35,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.4,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.45,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.5,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.55,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.07692307692307693,
+    "unanswerableRejected" : 0.5
+  }, {
+    "threshold" : 0.6,
+    "answerableCorrect" : 0.6923076923076923,
+    "answerableRejected" : 0.23076923076923078,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.65,
+    "answerableCorrect" : 0.19230769230769232,
+    "answerableRejected" : 0.7692307692307693,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.7,
+    "answerableCorrect" : 0.07692307692307693,
+    "answerableRejected" : 0.9230769230769231,
+    "unanswerableRejected" : 1.0
+  } ],
+  "questions" : [ {
+    "id" : 1,
+    "question" : "¿Cuántos kilos puede levantar como máximo un hombre de 30 años?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6094970405101776,
+    "bestScore" : 0.6094970405101776
+  }, {
+    "id" : 2,
+    "question" : "¿Y una mujer de más de 50 años, cuál es el peso máximo que debería levantar?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6291070878505707,
+    "bestScore" : 0.6291070878505707
+  }, {
+    "id" : 3,
+    "question" : "¿Cuánta fuerza se puede hacer como máximo al empujar un carro con carga?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5793488025665283,
+    "bestScore" : 0.5930887460708618
+  }, {
+    "id" : 4,
+    "question" : "¿A partir de cuántos kilos hay que empezar a tener cuidado al coger una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 8
+    }, {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6172645688056946,
+    "bestScore" : 0.6172645688056946
+  }, {
+    "id" : 5,
+    "question" : "Si levanto cajas más de 10 veces por minuto durante más de dos horas, ¿es demasiado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 18
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6129492223262787,
+    "bestScore" : 0.6129492223262787
+  }, {
+    "id" : 6,
+    "question" : "¿A qué altura tengo que poner las manos para empujar un carro sin hacerme daño?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5989310443401337,
+    "bestScore" : 0.6075628697872162
+  }, {
+    "id" : 7,
+    "question" : "¿Me recomiendan usar faja lumbar para cargar peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 19
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5969443619251251,
+    "bestScore" : 0.5969443619251251
+  }, {
+    "id" : 8,
+    "question" : "¿Puedo subir una caja pesada por una escalera de mano?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6251685619354248,
+    "bestScore" : 0.6251685619354248
+  }, {
+    "id" : 9,
+    "question" : "¿Qué tengo que revisar en la carretilla antes de empezar el turno?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7289634644985199,
+    "bestScore" : 0.7289634644985199
+  }, {
+    "id" : 10,
+    "question" : "¿Puedo subir a un compañero en las horquillas para llegar a algo alto?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5582362115383148,
+    "bestScore" : 0.5582362115383148
+  }, {
+    "id" : 11,
+    "question" : "¿Se puede ir con la carga levantada con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 5,
+    "firstCorrectScore" : 0.648268461227417,
+    "bestScore" : 0.6836663782596588
+  }, {
+    "id" : 12,
+    "question" : "¿Qué hay que hacer con una carretilla que está esperando reparación?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6498598754405975,
+    "bestScore" : 0.6498598754405975
+  }, {
+    "id" : 13,
+    "question" : "¿Puedo conducir la carretilla con pulseras, cadenas o ropa suelta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6010416448116302,
+    "bestScore" : 0.6010416448116302
+  }, {
+    "id" : 14,
+    "question" : "¿Se puede usar una carretilla de gasoil dentro de una nave cerrada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5163820683956146,
+    "bestScore" : 0.5163820683956146
+  }, {
+    "id" : 15,
+    "question" : "¿Qué ancho mínimo debe tener un pasillo para que pasen personas entre estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6159167289733887,
+    "bestScore" : 0.6159167289733887
+  }, {
+    "id" : 16,
+    "question" : "¿Cuánto más ancho que la carretilla tiene que ser un pasillo de un solo sentido?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6699133217334747,
+    "bestScore" : 0.6699133217334747
+  }, {
+    "id" : 17,
+    "question" : "¿Qué iluminación mínima tiene que haber en los pasillos del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.773914635181427,
+    "bestScore" : 0.773914635181427
+  }, {
+    "id" : 18,
+    "question" : "¿Cada cuánto tiempo hay que limpiar el almacén como mínimo?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6088113486766815,
+    "bestScore" : 0.6351847946643829
+  }, {
+    "id" : 19,
+    "question" : "¿Cuándo hay que descargar y cambiar un larguero de la estantería porque está doblado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6892423331737518,
+    "bestScore" : 0.6892423331737518
+  }, {
+    "id" : 20,
+    "question" : "¿Se pueden atornillar las estanterías a la pared del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.58609539270401,
+    "bestScore" : 0.6184889674186707
+  }, {
+    "id" : 21,
+    "question" : "¿Dónde pongo en la estantería lo que más pesa?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 8
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6084488034248352,
+    "bestScore" : 0.6084488034248352
+  }, {
+    "id" : 22,
+    "question" : "¿A qué velocidad máxima pueden circular las carretillas por dentro del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5348930954933167,
+    "bestScore" : 0.5348930954933167
+  }, {
+    "id" : 23,
+    "question" : "¿Cuántos kilos aguanta como máximo una europaleta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6624283492565155,
+    "bestScore" : 0.6624283492565155
+  }, {
+    "id" : 24,
+    "question" : "¿Cada cuántos años hay que cambiar los palés?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5952567756175995,
+    "bestScore" : 0.5952567756175995
+  }, {
+    "id" : 25,
+    "question" : "¿Cómo hay que apilar los sacos para que no se caigan?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6266932189464569,
+    "bestScore" : 0.6266932189464569
+  }, {
+    "id" : 26,
+    "question" : "¿A qué altura deben estar los estantes más bajos para no tener que agacharse?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6432352364063263,
+    "bestScore" : 0.6432352364063263
+  }, {
+    "id" : 27,
+    "question" : "¿Cuál es la capital de Francia?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.34992116689682007
+  }, {
+    "id" : 28,
+    "question" : "¿Qué tipo de extintor tengo que tener en el almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5629940629005432
+  }, {
+    "id" : 29,
+    "question" : "¿Cuántas horas de curso necesito para sacarme el carné de carretillero?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5213180780410767
+  }, {
+    "id" : 30,
+    "question" : "¿Qué multa le pueden poner a la empresa si no cumple con la prevención?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5954131782054901
+  } ]
+}, {
+  "chunkSize" : 1000,
+  "chunkOverlap" : 0,
+  "chunks" : 282,
+  "embeddingModel" : "bge-m3",
+  "ranAt" : "2026-12-11",
+  "answerableQuestions" : 26,
+  "unanswerableQuestions" : 4,
+  "recallAtK" : {
+    "1" : 0.7307692307692307,
+    "3" : 1.0,
+    "5" : 1.0,
+    "10" : 1.0
+  },
+  "meanReciprocalRank" : 0.8397435897435896,
+  "thresholds" : [ {
+    "threshold" : 0.3,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.0
+  }, {
+    "threshold" : 0.35,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.4,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.45,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.5,
+    "answerableCorrect" : 1.0,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.55,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.07692307692307693,
+    "unanswerableRejected" : 0.5
+  }, {
+    "threshold" : 0.6,
+    "answerableCorrect" : 0.7692307692307693,
+    "answerableRejected" : 0.19230769230769232,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.65,
+    "answerableCorrect" : 0.19230769230769232,
+    "answerableRejected" : 0.7692307692307693,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.7,
+    "answerableCorrect" : 0.07692307692307693,
+    "answerableRejected" : 0.9230769230769231,
+    "unanswerableRejected" : 1.0
+  } ],
+  "questions" : [ {
+    "id" : 1,
+    "question" : "¿Cuántos kilos puede levantar como máximo un hombre de 30 años?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6091151833534241,
+    "bestScore" : 0.6091151833534241
+  }, {
+    "id" : 2,
+    "question" : "¿Y una mujer de más de 50 años, cuál es el peso máximo que debería levantar?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.653616726398468,
+    "bestScore" : 0.653616726398468
+  }, {
+    "id" : 3,
+    "question" : "¿Cuánta fuerza se puede hacer como máximo al empujar un carro con carga?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5799682438373566,
+    "bestScore" : 0.5817473530769348
+  }, {
+    "id" : 4,
+    "question" : "¿A partir de cuántos kilos hay que empezar a tener cuidado al coger una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 8
+    }, {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5857650637626648,
+    "bestScore" : 0.5885952413082123
+  }, {
+    "id" : 5,
+    "question" : "Si levanto cajas más de 10 veces por minuto durante más de dos horas, ¿es demasiado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 18
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6194233596324921,
+    "bestScore" : 0.6194233596324921
+  }, {
+    "id" : 6,
+    "question" : "¿A qué altura tengo que poner las manos para empujar un carro sin hacerme daño?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6258441209793091,
+    "bestScore" : 0.6258441209793091
+  }, {
+    "id" : 7,
+    "question" : "¿Me recomiendan usar faja lumbar para cargar peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 19
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6018820106983185,
+    "bestScore" : 0.6018820106983185
+  }, {
+    "id" : 8,
+    "question" : "¿Puedo subir una caja pesada por una escalera de mano?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6347163021564484,
+    "bestScore" : 0.6347163021564484
+  }, {
+    "id" : 9,
+    "question" : "¿Qué tengo que revisar en la carretilla antes de empezar el turno?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7336146533489227,
+    "bestScore" : 0.7336146533489227
+  }, {
+    "id" : 10,
+    "question" : "¿Puedo subir a un compañero en las horquillas para llegar a algo alto?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5801761746406555,
+    "bestScore" : 0.5801761746406555
+  }, {
+    "id" : 11,
+    "question" : "¿Se puede ir con la carga levantada con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.6462480127811432,
+    "bestScore" : 0.6759621202945709
+  }, {
+    "id" : 12,
+    "question" : "¿Qué hay que hacer con una carretilla que está esperando reparación?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.61540287733078,
+    "bestScore" : 0.6227590143680573
+  }, {
+    "id" : 13,
+    "question" : "¿Puedo conducir la carretilla con pulseras, cadenas o ropa suelta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6010416448116302,
+    "bestScore" : 0.6010416448116302
+  }, {
+    "id" : 14,
+    "question" : "¿Se puede usar una carretilla de gasoil dentro de una nave cerrada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5215528905391693,
+    "bestScore" : 0.5215528905391693
+  }, {
+    "id" : 15,
+    "question" : "¿Qué ancho mínimo debe tener un pasillo para que pasen personas entre estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6108868718147278,
+    "bestScore" : 0.6108868718147278
+  }, {
+    "id" : 16,
+    "question" : "¿Cuánto más ancho que la carretilla tiene que ser un pasillo de un solo sentido?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6699133217334747,
+    "bestScore" : 0.6699133217334747
+  }, {
+    "id" : 17,
+    "question" : "¿Qué iluminación mínima tiene que haber en los pasillos del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7096418738365173,
+    "bestScore" : 0.7096418738365173
+  }, {
+    "id" : 18,
+    "question" : "¿Cada cuánto tiempo hay que limpiar el almacén como mínimo?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6119445860385895,
+    "bestScore" : 0.6119445860385895
+  }, {
+    "id" : 19,
+    "question" : "¿Cuándo hay que descargar y cambiar un larguero de la estantería porque está doblado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6890859007835388,
+    "bestScore" : 0.6890859007835388
+  }, {
+    "id" : 20,
+    "question" : "¿Se pueden atornillar las estanterías a la pared del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5872672200202942,
+    "bestScore" : 0.6021214425563812
+  }, {
+    "id" : 21,
+    "question" : "¿Dónde pongo en la estantería lo que más pesa?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 8
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6017112731933594,
+    "bestScore" : 0.6148621737957001
+  }, {
+    "id" : 22,
+    "question" : "¿A qué velocidad máxima pueden circular las carretillas por dentro del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5096350610256195,
+    "bestScore" : 0.5298373699188232
+  }, {
+    "id" : 23,
+    "question" : "¿Cuántos kilos aguanta como máximo una europaleta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6097362041473389,
+    "bestScore" : 0.6097362041473389
+  }, {
+    "id" : 24,
+    "question" : "¿Cada cuántos años hay que cambiar los palés?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6159304976463318,
+    "bestScore" : 0.6159304976463318
+  }, {
+    "id" : 25,
+    "question" : "¿Cómo hay que apilar los sacos para que no se caigan?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.607442319393158,
+    "bestScore" : 0.607442319393158
+  }, {
+    "id" : 26,
+    "question" : "¿A qué altura deben estar los estantes más bajos para no tener que agacharse?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.629707008600235,
+    "bestScore" : 0.629707008600235
+  }, {
+    "id" : 27,
+    "question" : "¿Cuál es la capital de Francia?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.3347388505935669
+  }, {
+    "id" : 28,
+    "question" : "¿Qué tipo de extintor tengo que tener en el almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5676956474781036
+  }, {
+    "id" : 29,
+    "question" : "¿Cuántas horas de curso necesito para sacarme el carné de carretillero?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5128527283668518
+  }, {
+    "id" : 30,
+    "question" : "¿Qué multa le pueden poner a la empresa si no cumple con la prevención?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5994444787502289
+  } ]
+}, {
+  "chunkSize" : 1000,
+  "chunkOverlap" : 150,
+  "chunks" : 315,
+  "embeddingModel" : "bge-m3",
+  "ranAt" : "2026-12-11",
+  "answerableQuestions" : 26,
+  "unanswerableQuestions" : 4,
+  "recallAtK" : {
+    "1" : 0.8076923076923077,
+    "3" : 0.8461538461538461,
+    "5" : 0.9615384615384616,
+    "10" : 1.0
+  },
+  "meanReciprocalRank" : 0.8557692307692307,
+  "thresholds" : [ {
+    "threshold" : 0.3,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.0
+  }, {
+    "threshold" : 0.35,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.4,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.45,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.5,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.55,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.038461538461538464,
+    "unanswerableRejected" : 0.5
+  }, {
+    "threshold" : 0.6,
+    "answerableCorrect" : 0.6538461538461539,
+    "answerableRejected" : 0.19230769230769232,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.65,
+    "answerableCorrect" : 0.15384615384615385,
+    "answerableRejected" : 0.8076923076923077,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.7,
+    "answerableCorrect" : 0.038461538461538464,
+    "answerableRejected" : 0.9615384615384616,
+    "unanswerableRejected" : 1.0
+  } ],
+  "questions" : [ {
+    "id" : 1,
+    "question" : "¿Cuántos kilos puede levantar como máximo un hombre de 30 años?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6073430180549622,
+    "bestScore" : 0.6073430180549622
+  }, {
+    "id" : 2,
+    "question" : "¿Y una mujer de más de 50 años, cuál es el peso máximo que debería levantar?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6366991698741913,
+    "bestScore" : 0.6366991698741913
+  }, {
+    "id" : 3,
+    "question" : "¿Cuánta fuerza se puede hacer como máximo al empujar un carro con carga?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5977637469768524,
+    "bestScore" : 0.5977637469768524
+  }, {
+    "id" : 4,
+    "question" : "¿A partir de cuántos kilos hay que empezar a tener cuidado al coger una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 8
+    }, {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6206023395061493,
+    "bestScore" : 0.6206023395061493
+  }, {
+    "id" : 5,
+    "question" : "Si levanto cajas más de 10 veces por minuto durante más de dos horas, ¿es demasiado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 18
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6151657402515411,
+    "bestScore" : 0.6151657402515411
+  }, {
+    "id" : 6,
+    "question" : "¿A qué altura tengo que poner las manos para empujar un carro sin hacerme daño?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 4,
+    "firstCorrectScore" : 0.5649297535419464,
+    "bestScore" : 0.6075628697872162
+  }, {
+    "id" : 7,
+    "question" : "¿Me recomiendan usar faja lumbar para cargar peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 19
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6071885526180267,
+    "bestScore" : 0.6071885526180267
+  }, {
+    "id" : 8,
+    "question" : "¿Puedo subir una caja pesada por una escalera de mano?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6437327861785889,
+    "bestScore" : 0.6437327861785889
+  }, {
+    "id" : 9,
+    "question" : "¿Qué tengo que revisar en la carretilla antes de empezar el turno?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.671432226896286,
+    "bestScore" : 0.671432226896286
+  }, {
+    "id" : 10,
+    "question" : "¿Puedo subir a un compañero en las horquillas para llegar a algo alto?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5524692237377167,
+    "bestScore" : 0.5524692237377167
+  }, {
+    "id" : 11,
+    "question" : "¿Se puede ir con la carga levantada con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 6,
+    "firstCorrectScore" : 0.625030905008316,
+    "bestScore" : 0.696270614862442
+  }, {
+    "id" : 12,
+    "question" : "¿Qué hay que hacer con una carretilla que está esperando reparación?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6445611715316772,
+    "bestScore" : 0.6445611715316772
+  }, {
+    "id" : 13,
+    "question" : "¿Puedo conducir la carretilla con pulseras, cadenas o ropa suelta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6010416448116302,
+    "bestScore" : 0.6010416448116302
+  }, {
+    "id" : 14,
+    "question" : "¿Se puede usar una carretilla de gasoil dentro de una nave cerrada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5202137231826782,
+    "bestScore" : 0.5202137231826782
+  }, {
+    "id" : 15,
+    "question" : "¿Qué ancho mínimo debe tener un pasillo para que pasen personas entre estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6348998248577118,
+    "bestScore" : 0.6348998248577118
+  }, {
+    "id" : 16,
+    "question" : "¿Cuánto más ancho que la carretilla tiene que ser un pasillo de un solo sentido?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6699133217334747,
+    "bestScore" : 0.6699133217334747
+  }, {
+    "id" : 17,
+    "question" : "¿Qué iluminación mínima tiene que haber en los pasillos del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7199764549732208,
+    "bestScore" : 0.7199764549732208
+  }, {
+    "id" : 18,
+    "question" : "¿Cada cuánto tiempo hay que limpiar el almacén como mínimo?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 4,
+    "firstCorrectScore" : 0.5734484195709229,
+    "bestScore" : 0.6194970309734344
+  }, {
+    "id" : 19,
+    "question" : "¿Cuándo hay que descargar y cambiar un larguero de la estantería porque está doblado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.687919408082962,
+    "bestScore" : 0.687919408082962
+  }, {
+    "id" : 20,
+    "question" : "¿Se pueden atornillar las estanterías a la pared del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5872672200202942,
+    "bestScore" : 0.58931103348732
+  }, {
+    "id" : 21,
+    "question" : "¿Dónde pongo en la estantería lo que más pesa?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 8
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 4,
+    "firstCorrectScore" : 0.5812959372997284,
+    "bestScore" : 0.6136228740215302
+  }, {
+    "id" : 22,
+    "question" : "¿A qué velocidad máxima pueden circular las carretillas por dentro del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6278411746025085,
+    "bestScore" : 0.6278411746025085
+  }, {
+    "id" : 23,
+    "question" : "¿Cuántos kilos aguanta como máximo una europaleta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6131800711154938,
+    "bestScore" : 0.6131800711154938
+  }, {
+    "id" : 24,
+    "question" : "¿Cada cuántos años hay que cambiar los palés?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5656758844852448,
+    "bestScore" : 0.5656758844852448
+  }, {
+    "id" : 25,
+    "question" : "¿Cómo hay que apilar los sacos para que no se caigan?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.607442319393158,
+    "bestScore" : 0.607442319393158
+  }, {
+    "id" : 26,
+    "question" : "¿A qué altura deben estar los estantes más bajos para no tener que agacharse?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6079085469245911,
+    "bestScore" : 0.6079085469245911
+  }, {
+    "id" : 27,
+    "question" : "¿Cuál es la capital de Francia?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.3347388505935669
+  }, {
+    "id" : 28,
+    "question" : "¿Qué tipo de extintor tengo que tener en el almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5873790681362152
+  }, {
+    "id" : 29,
+    "question" : "¿Cuántas horas de curso necesito para sacarme el carné de carretillero?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5104423463344574
+  }, {
+    "id" : 30,
+    "question" : "¿Qué multa le pueden poner a la empresa si no cumple con la prevención?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5994444787502289
+  } ]
+}, {
+  "chunkSize" : 1000,
+  "chunkOverlap" : 300,
+  "chunks" : 363,
+  "embeddingModel" : "bge-m3",
+  "ranAt" : "2026-12-11",
+  "answerableQuestions" : 26,
+  "unanswerableQuestions" : 4,
+  "recallAtK" : {
+    "1" : 0.7692307692307693,
+    "3" : 0.9230769230769231,
+    "5" : 0.9615384615384616,
+    "10" : 1.0
+  },
+  "meanReciprocalRank" : 0.8452991452991453,
+  "thresholds" : [ {
+    "threshold" : 0.3,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.0
+  }, {
+    "threshold" : 0.35,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.4,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.45,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.5,
+    "answerableCorrect" : 0.9615384615384616,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.55,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.038461538461538464,
+    "unanswerableRejected" : 0.5
+  }, {
+    "threshold" : 0.6,
+    "answerableCorrect" : 0.6538461538461539,
+    "answerableRejected" : 0.23076923076923078,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.65,
+    "answerableCorrect" : 0.19230769230769232,
+    "answerableRejected" : 0.7692307692307693,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.7,
+    "answerableCorrect" : 0.11538461538461539,
+    "answerableRejected" : 0.8846153846153846,
+    "unanswerableRejected" : 1.0
+  } ],
+  "questions" : [ {
+    "id" : 1,
+    "question" : "¿Cuántos kilos puede levantar como máximo un hombre de 30 años?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6017751693725586,
+    "bestScore" : 0.6017751693725586
+  }, {
+    "id" : 2,
+    "question" : "¿Y una mujer de más de 50 años, cuál es el peso máximo que debería levantar?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6205877065658569,
+    "bestScore" : 0.6205877065658569
+  }, {
+    "id" : 3,
+    "question" : "¿Cuánta fuerza se puede hacer como máximo al empujar un carro con carga?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5738404095172882,
+    "bestScore" : 0.5867395997047424
+  }, {
+    "id" : 4,
+    "question" : "¿A partir de cuántos kilos hay que empezar a tener cuidado al coger una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 8
+    }, {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.603994607925415,
+    "bestScore" : 0.603994607925415
+  }, {
+    "id" : 5,
+    "question" : "Si levanto cajas más de 10 veces por minuto durante más de dos horas, ¿es demasiado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 18
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5973682999610901,
+    "bestScore" : 0.5973682999610901
+  }, {
+    "id" : 6,
+    "question" : "¿A qué altura tengo que poner las manos para empujar un carro sin hacerme daño?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5937854051589966,
+    "bestScore" : 0.6075628697872162
+  }, {
+    "id" : 7,
+    "question" : "¿Me recomiendan usar faja lumbar para cargar peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 19
+    } ],
+    "firstCorrectRank" : 5,
+    "firstCorrectScore" : 0.5589383542537689,
+    "bestScore" : 0.5875586867332458
+  }, {
+    "id" : 8,
+    "question" : "¿Puedo subir una caja pesada por una escalera de mano?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6566115021705627,
+    "bestScore" : 0.6566115021705627
+  }, {
+    "id" : 9,
+    "question" : "¿Qué tengo que revisar en la carretilla antes de empezar el turno?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7092781662940979,
+    "bestScore" : 0.7092781662940979
+  }, {
+    "id" : 10,
+    "question" : "¿Puedo subir a un compañero en las horquillas para llegar a algo alto?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5746762752532959,
+    "bestScore" : 0.5746762752532959
+  }, {
+    "id" : 11,
+    "question" : "¿Se puede ir con la carga levantada con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 9,
+    "firstCorrectScore" : 0.632805198431015,
+    "bestScore" : 0.68356853723526
+  }, {
+    "id" : 12,
+    "question" : "¿Qué hay que hacer con una carretilla que está esperando reparación?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6445611715316772,
+    "bestScore" : 0.6445611715316772
+  }, {
+    "id" : 13,
+    "question" : "¿Puedo conducir la carretilla con pulseras, cadenas o ropa suelta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6405512392520905,
+    "bestScore" : 0.6405512392520905
+  }, {
+    "id" : 14,
+    "question" : "¿Se puede usar una carretilla de gasoil dentro de una nave cerrada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5376228392124176,
+    "bestScore" : 0.5376228392124176
+  }, {
+    "id" : 15,
+    "question" : "¿Qué ancho mínimo debe tener un pasillo para que pasen personas entre estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6133096218109131,
+    "bestScore" : 0.6133096218109131
+  }, {
+    "id" : 16,
+    "question" : "¿Cuánto más ancho que la carretilla tiene que ser un pasillo de un solo sentido?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6699133217334747,
+    "bestScore" : 0.6699133217334747
+  }, {
+    "id" : 17,
+    "question" : "¿Qué iluminación mínima tiene que haber en los pasillos del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.707222580909729,
+    "bestScore" : 0.707222580909729
+  }, {
+    "id" : 18,
+    "question" : "¿Cada cuánto tiempo hay que limpiar el almacén como mínimo?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 3,
+    "firstCorrectScore" : 0.5854384899139404,
+    "bestScore" : 0.6479386687278748
+  }, {
+    "id" : 19,
+    "question" : "¿Cuándo hay que descargar y cambiar un larguero de la estantería porque está doblado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.713496744632721,
+    "bestScore" : 0.713496744632721
+  }, {
+    "id" : 20,
+    "question" : "¿Se pueden atornillar las estanterías a la pared del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6048825681209564,
+    "bestScore" : 0.6108910739421844
+  }, {
+    "id" : 21,
+    "question" : "¿Dónde pongo en la estantería lo que más pesa?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 8
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6197642385959625,
+    "bestScore" : 0.6197642385959625
+  }, {
+    "id" : 22,
+    "question" : "¿A qué velocidad máxima pueden circular las carretillas por dentro del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6043740808963776,
+    "bestScore" : 0.6043740808963776
+  }, {
+    "id" : 23,
+    "question" : "¿Cuántos kilos aguanta como máximo una europaleta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6097362041473389,
+    "bestScore" : 0.6097362041473389
+  }, {
+    "id" : 24,
+    "question" : "¿Cada cuántos años hay que cambiar los palés?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5744750201702118,
+    "bestScore" : 0.5744750201702118
+  }, {
+    "id" : 25,
+    "question" : "¿Cómo hay que apilar los sacos para que no se caigan?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.607442319393158,
+    "bestScore" : 0.607442319393158
+  }, {
+    "id" : 26,
+    "question" : "¿A qué altura deben estar los estantes más bajos para no tener que agacharse?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6419681310653687,
+    "bestScore" : 0.6419681310653687
+  }, {
+    "id" : 27,
+    "question" : "¿Cuál es la capital de Francia?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.3347388505935669
+  }, {
+    "id" : 28,
+    "question" : "¿Qué tipo de extintor tengo que tener en el almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5802926123142242
+  }, {
+    "id" : 29,
+    "question" : "¿Cuántas horas de curso necesito para sacarme el carné de carretillero?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5104423463344574
+  }, {
+    "id" : 30,
+    "question" : "¿Qué multa le pueden poner a la empresa si no cumple con la prevención?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.5994444787502289
+  } ]
+}, {
+  "chunkSize" : 1500,
+  "chunkOverlap" : 225,
+  "chunks" : 203,
+  "embeddingModel" : "bge-m3",
+  "ranAt" : "2026-12-11",
+  "answerableQuestions" : 26,
+  "unanswerableQuestions" : 4,
+  "recallAtK" : {
+    "1" : 0.7692307692307693,
+    "3" : 0.8846153846153846,
+    "5" : 0.9230769230769231,
+    "10" : 1.0
+  },
+  "meanReciprocalRank" : 0.8468406593406593,
+  "thresholds" : [ {
+    "threshold" : 0.3,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.0
+  }, {
+    "threshold" : 0.35,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.4,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.45,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.5,
+    "answerableCorrect" : 0.9230769230769231,
+    "answerableRejected" : 0.0,
+    "unanswerableRejected" : 0.25
+  }, {
+    "threshold" : 0.55,
+    "answerableCorrect" : 0.8461538461538461,
+    "answerableRejected" : 0.07692307692307693,
+    "unanswerableRejected" : 0.5
+  }, {
+    "threshold" : 0.6,
+    "answerableCorrect" : 0.5384615384615384,
+    "answerableRejected" : 0.34615384615384615,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.65,
+    "answerableCorrect" : 0.19230769230769232,
+    "answerableRejected" : 0.7692307692307693,
+    "unanswerableRejected" : 1.0
+  }, {
+    "threshold" : 0.7,
+    "answerableCorrect" : 0.07692307692307693,
+    "answerableRejected" : 0.9230769230769231,
+    "unanswerableRejected" : 1.0
+  } ],
+  "questions" : [ {
+    "id" : 1,
+    "question" : "¿Cuántos kilos puede levantar como máximo un hombre de 30 años?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5952597558498383,
+    "bestScore" : 0.5952597558498383
+  }, {
+    "id" : 2,
+    "question" : "¿Y una mujer de más de 50 años, cuál es el peso máximo que debería levantar?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6232371926307678,
+    "bestScore" : 0.6232371926307678
+  }, {
+    "id" : 3,
+    "question" : "¿Cuánta fuerza se puede hacer como máximo al empujar un carro con carga?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6034820675849915,
+    "bestScore" : 0.6034820675849915
+  }, {
+    "id" : 4,
+    "question" : "¿A partir de cuántos kilos hay que empezar a tener cuidado al coger una caja?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 8
+    }, {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 14
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6052557229995728,
+    "bestScore" : 0.6052557229995728
+  }, {
+    "id" : 5,
+    "question" : "Si levanto cajas más de 10 veces por minuto durante más de dos horas, ¿es demasiado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 18
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5788157284259796,
+    "bestScore" : 0.5788157284259796
+  }, {
+    "id" : 6,
+    "question" : "¿A qué altura tengo que poner las manos para empujar un carro sin hacerme daño?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5803181827068329,
+    "bestScore" : 0.5920832753181458
+  }, {
+    "id" : 7,
+    "question" : "¿Me recomiendan usar faja lumbar para cargar peso?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 19
+    } ],
+    "firstCorrectRank" : 8,
+    "firstCorrectScore" : 0.5319541394710541,
+    "bestScore" : 0.5744705498218536
+  }, {
+    "id" : 8,
+    "question" : "¿Puedo subir una caja pesada por una escalera de mano?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "guia-manipulacion-manual-cargas-2024.pdf",
+      "page" : 17
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6198892593383789,
+    "bestScore" : 0.6198892593383789
+  }, {
+    "id" : 9,
+    "question" : "¿Qué tengo que revisar en la carretilla antes de empezar el turno?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7346197068691254,
+    "bestScore" : 0.7346197068691254
+  }, {
+    "id" : 10,
+    "question" : "¿Puedo subir a un compañero en las horquillas para llegar a algo alto?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5494000911712646,
+    "bestScore" : 0.5494000911712646
+  }, {
+    "id" : 11,
+    "question" : "¿Se puede ir con la carga levantada con la carretilla?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 7,
+    "firstCorrectScore" : 0.6012946367263794,
+    "bestScore" : 0.6989749073982239
+  }, {
+    "id" : 12,
+    "question" : "¿Qué hay que hacer con una carretilla que está esperando reparación?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.6250723600387573,
+    "bestScore" : 0.631218820810318
+  }, {
+    "id" : 13,
+    "question" : "¿Puedo conducir la carretilla con pulseras, cadenas o ropa suelta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6160293221473694,
+    "bestScore" : 0.6160293221473694
+  }, {
+    "id" : 14,
+    "question" : "¿Se puede usar una carretilla de gasoil dentro de una nave cerrada?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-715-carretillas-elevadoras-mantenimiento-utilizacion.pdf",
+      "page" : 4
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5342158377170563,
+    "bestScore" : 0.5342158377170563
+  }, {
+    "id" : 15,
+    "question" : "¿Qué ancho mínimo debe tener un pasillo para que pasen personas entre estanterías?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    }, {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6817494630813599,
+    "bestScore" : 0.6817494630813599
+  }, {
+    "id" : 16,
+    "question" : "¿Cuánto más ancho que la carretilla tiene que ser un pasillo de un solo sentido?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 5
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6699133217334747,
+    "bestScore" : 0.6699133217334747
+  }, {
+    "id" : 17,
+    "question" : "¿Qué iluminación mínima tiene que haber en los pasillos del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.7203040421009064,
+    "bestScore" : 0.7203040421009064
+  }, {
+    "id" : 18,
+    "question" : "¿Cada cuánto tiempo hay que limpiar el almacén como mínimo?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 8
+    } ],
+    "firstCorrectRank" : 4,
+    "firstCorrectScore" : 0.5658738613128662,
+    "bestScore" : 0.6380219161510468
+  }, {
+    "id" : 19,
+    "question" : "¿Cuándo hay que descargar y cambiar un larguero de la estantería porque está doblado?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6980072557926178,
+    "bestScore" : 0.6980072557926178
+  }, {
+    "id" : 20,
+    "question" : "¿Se pueden atornillar las estanterías a la pared del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "ntp-852-almacenamiento-estanterias-metalicas.pdf",
+      "page" : 4
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6066725850105286,
+    "bestScore" : 0.6066725850105286
+  }, {
+    "id" : 21,
+    "question" : "¿Dónde pongo en la estantería lo que más pesa?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 8
+    }, {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5965147614479065,
+    "bestScore" : 0.5965147614479065
+  }, {
+    "id" : 22,
+    "question" : "¿A qué velocidad máxima pueden circular las carretillas por dentro del almacén?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 6
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.6189382076263428,
+    "bestScore" : 0.6189382076263428
+  }, {
+    "id" : 23,
+    "question" : "¿Cuántos kilos aguanta como máximo una europaleta?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 7
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5859338343143463,
+    "bestScore" : 0.5859338343143463
+  }, {
+    "id" : 24,
+    "question" : "¿Cada cuántos años hay que cambiar los palés?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.5717178881168365,
+    "bestScore" : 0.5717178881168365
+  }, {
+    "id" : 25,
+    "question" : "¿Cómo hay que apilar los sacos para que no se caigan?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 10
+    } ],
+    "firstCorrectRank" : 1,
+    "firstCorrectScore" : 0.608082503080368,
+    "bestScore" : 0.608082503080368
+  }, {
+    "id" : 26,
+    "question" : "¿A qué altura deben estar los estantes más bajos para no tener que agacharse?",
+    "answerable" : true,
+    "expected" : [ {
+      "document" : "riesgos-almacenamiento-materiales.pdf",
+      "page" : 9
+    } ],
+    "firstCorrectRank" : 2,
+    "firstCorrectScore" : 0.5994404852390289,
+    "bestScore" : 0.6227834820747375
+  }, {
+    "id" : 27,
+    "question" : "¿Cuál es la capital de Francia?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.32119041681289673
+  }, {
+    "id" : 28,
+    "question" : "¿Qué tipo de extintor tengo que tener en el almacén?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.580769807100296
+  }, {
+    "id" : 29,
+    "question" : "¿Cuántas horas de curso necesito para sacarme el carné de carretillero?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.530966579914093
+  }, {
+    "id" : 30,
+    "question" : "¿Qué multa le pueden poner a la empresa si no cumple con la prevención?",
+    "answerable" : false,
+    "expected" : [ ],
+    "firstCorrectRank" : 0,
+    "firstCorrectScore" : 0.0,
+    "bestScore" : 0.59163498878479
+  } ]
+} ]

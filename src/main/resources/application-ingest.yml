@@ -1,0 +1,4 @@
+# Perfil "ingest": ingesta los PDF de data/guias y termina. No levanta servidor web.
+spring:
+  main:
+    web-application-type: none
